@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深度学习 × COS 511 × 科学空间｜24 周自学计划</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1f2328; --muted:#6a6f76; --line:#e6e2da;
+  --accent:#9a3412; --accent-soft:#fdf1e7; --link:#1d4ed8; --quote:#f6f3ec;
+  --tA:#b45309; --tB:#2563eb; --tM:#15803d; --tG:#7c3aed; --tN:#57534e; --tF:#0f766e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141516; --panel:#1b1d1f; --ink:#e7e5e1; --muted:#9a9ea4; --line:#2d3034;
+    --accent:#f59e60; --accent-soft:#2a2017; --link:#8ab4ff; --quote:#202225;
+    --tA:#f59e0b; --tB:#60a5fa; --tM:#4ade80; --tG:#c4b5fd; --tN:#a8a29e; --tF:#5eead4; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(var(--hh,58px) + 12px)}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;}
+a{color:var(--link); text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+.hwrap{display:flex; align-items:center; gap:14px; padding:10px 20px; flex-wrap:wrap}
+.brand{font-weight:700; letter-spacing:.02em; margin-right:auto}
+.brand small{display:block; font-weight:400; color:var(--muted); font-size:12px}
+.pill{font-size:13px; color:var(--muted); white-space:nowrap}
+.pill b{color:var(--ink)}
+.bar{width:140px; height:6px; background:var(--line); border-radius:3px; overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+button{font:inherit; font-size:13px; padding:4px 10px; border:1px solid var(--line); border-radius:6px;
+  background:var(--panel); color:var(--ink); cursor:pointer}
+button.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+#menu{display:none}
+.layout{display:flex; max-width:1240px; margin:0 auto}
+nav{position:sticky; top:var(--hh,58px); align-self:flex-start; width:260px; height:calc(100vh - var(--hh,58px)); overflow:auto;
+  padding:18px 10px 40px 20px; border-right:1px solid var(--line); font-size:14px}
+nav a{display:block; padding:5px 8px; border-radius:6px; color:var(--ink); line-height:1.4}
+nav a:hover{background:var(--accent-soft); text-decoration:none}
+nav a.active{background:var(--accent-soft); color:var(--accent); font-weight:600}
+nav .nw{display:inline-block; min-width:30px; color:var(--muted); font-variant-numeric:tabular-nums}
+.wkprog{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.wkprog.full{color:var(--tM); font-weight:600}
+main{flex:1; min-width:0; padding:10px 40px 80px; max-width:900px}
+section{padding-top:8px; border-bottom:1px solid var(--line); padding-bottom:28px}
+h1{font-size:30px; line-height:1.3; margin:28px 0 6px}
+h2{font-size:24px; line-height:1.35; margin:30px 0 4px}
+h3{font-size:19px; margin:26px 0 8px; padding-left:10px; border-left:3px solid var(--accent)}
+h4{font-size:15px; margin:18px 0 4px; color:var(--muted); font-weight:600}
+.meta{color:var(--muted); font-size:14px; margin:0 0 14px}
+blockquote{margin:14px 0; padding:12px 18px; background:var(--quote); border-left:4px solid var(--accent);
+  border-radius:0 8px 8px 0}
+blockquote p{margin:6px 0}
+table{border-collapse:collapse; margin:12px 0; font-size:14px; width:100%; display:block; overflow-x:auto}
+th,td{border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top}
+th{background:var(--quote)}
+code{background:var(--quote); padding:1px 5px; border-radius:4px; font-size:.9em}
+ul,ol{padding-left:1.5em}
+li{margin:3px 0}
+.kx{margin-top:6px}
+.order{background:var(--accent-soft); padding:8px 12px; border-radius:8px; font-size:15px}
+ul.artlist{list-style:none; padding-left:0; margin:6px 0}
+ul.artlist ul.artlist{padding-left:22px; margin:2px 0}
+li.art{margin:6px 0; padding:4px 6px; border-radius:6px}
+li.art:hover{background:var(--quote)}
+li.art label{cursor:pointer; margin-right:4px}
+li.art input{vertical-align:middle; width:16px; height:16px; accent-color:var(--accent); cursor:pointer}
+li.art.done > a{color:var(--muted); text-decoration:line-through}
+.badge{display:inline-block; min-width:22px; text-align:center; font-size:12px; font-weight:700; margin:0 4px;
+  border-radius:4px; padding:0 4px; color:#fff; vertical-align:middle}
+.bA{background:var(--tA)} .bB{background:var(--tB)} .bM{background:var(--tM)} .bG{background:var(--tG)}
+.bN{background:var(--tN)} .bF{background:var(--tF)}
+.guide{margin:4px 0 2px 52px; font-size:14px; color:var(--ink); border-left:2px solid var(--tA); padding-left:10px}
+.guide div{margin:1px 0}
+.note{color:var(--muted); font-size:14px}
+li.grp > .note{margin:6px 0 0 6px}
+li.tA{background:color-mix(in srgb,var(--tA) 6%,transparent)}
+body.only-star li.art:not(.tA), body.only-star li.grp, body.only-star .kx h4{display:none}
+body.hide-read li.art.done{display:none}
+details.clweek{margin:6px 0; border:1px solid var(--line); border-radius:8px; padding:4px 12px; background:var(--panel)}
+details.clweek summary{cursor:pointer; font-weight:600}
+.hero{color:var(--muted); margin-top:0}
+footer{color:var(--muted); font-size:13px; padding:30px 40px}
+#importFile{display:none}
+@media (max-width: 900px){
+  #menu{display:inline-block}
+  nav{position:fixed; left:0; top:var(--hh,58px); background:var(--panel); z-index:30; transform:translateX(-100%);
+    transition:transform .2s; box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  nav.open{transform:none}
+  main{padding:10px 18px 60px}
+  .bar, .brand small{display:none}
+  .hwrap{gap:8px; padding:8px 12px}
+  button{font-size:12px; padding:3px 7px}
+  .pill{font-size:12px}
+  .guide{margin-left:30px}
+}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <button id="menu" aria-label="目录">☰ 目录</button>
+  <div class="brand">24 周自学计划<small>吴翼深度学习 × COS 511 × 科学空间</small></div>
+  <span class="pill">★ <b id="pStar">0</b>/<span id="tStar">0</span></span>
+  <span class="pill">全部 <b id="pAll">0</b>/<span id="tAll">0</span></span>
+  <div class="bar" title="科学空间阅读进度"><i id="barAll"></i></div>
+  <button id="bStar">只看 ★</button>
+  <button id="bHide">隐藏已读</button>
+  <button id="bExport">导出进度</button>
+  <button id="bImport">导入进度</button>
+  <input type="file" id="importFile" accept="application/json">
+</div></header>
+<div class="layout">
+<nav id="nav">
+{{NAV}}
+</nav>
+<main>
+<section id="overview">
+<h1>深度学习 × COS 511 × 科学空间：24 周自学计划</h1>
+<p class="hero">2026-12-07 至 2027-05-23 · 每周 17–20 小时</p>
+{{INTRO}}
+</section>
+<section id="materials"><h2>材料总表</h2>
+{{MATERIALS}}
+</section>
+{{WEEKS}}
+<section id="standards"><h2>"学会"的标准</h2>
+{{STANDARDS}}
+</section>
+{{CHECKLIST}}
+</main>
+</div>
+<footer>科学空间文章版权归原作者苏剑林所有，本页只提供链接和阅读导读。</footer>
+<script>
+const DATA = {{DATA}};
+const KEY = "kxprog-v1", UIKEY = "kxui-v1";
+let prog = {}, ui = {};
+try { prog = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { prog = {}; }
+try { ui = JSON.parse(localStorage.getItem(UIKEY) || "{}") || {}; } catch (e) { ui = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(prog)); localStorage.setItem(UIKEY, JSON.stringify(ui)); } catch (e) {} }
+const ids = Object.keys(DATA.week);
+function refresh(){
+  document.querySelectorAll('input[data-id]').forEach(cb => {
+    const on = !!prog[cb.dataset.id];
+    cb.checked = on; cb.closest('li').classList.toggle('done', on);
+  });
+  const per = {}, tot = {};
+  let all = 0, star = 0, starT = 0;
+  ids.forEach(i => {
+    const w = DATA.week[i]; tot[w] = (tot[w] || 0) + 1;
+    if (DATA.tier[i] === 'A') starT++;
+    if (prog[i]) { per[w] = (per[w] || 0) + 1; all++; if (DATA.tier[i] === 'A') star++; }
+  });
+  document.querySelectorAll('.wkprog').forEach(s => {
+    const w = s.dataset.week, d = per[w] || 0, n = tot[w] || 0;
+    s.textContent = d + '/' + n; s.classList.toggle('full', n > 0 && d === n);
+  });
+  document.getElementById('pStar').textContent = star;
+  document.getElementById('tStar').textContent = starT;
+  document.getElementById('pAll').textContent = all;
+  document.getElementById('tAll').textContent = ids.length;
+  document.getElementById('barAll').style.width = (100 * all / ids.length) + '%';
+}
+document.addEventListener('change', e => {
+  const cb = e.target;
+  if (cb.matches && cb.matches('input[data-id]')) {
+    if (cb.checked) prog[cb.dataset.id] = 1; else delete prog[cb.dataset.id];
+    save(); refresh();
+  }
+});
+function setToggle(name, btn, cls){
+  document.body.classList.toggle(cls, !!ui[name]); btn.classList.toggle('on', !!ui[name]);
+}
+const bStar = document.getElementById('bStar'), bHide = document.getElementById('bHide');
+bStar.onclick = () => { ui.star = !ui.star; save(); setToggle('star', bStar, 'only-star'); };
+bHide.onclick = () => { ui.hide = !ui.hide; save(); setToggle('hide', bHide, 'hide-read'); };
+setToggle('star', bStar, 'only-star'); setToggle('hide', bHide, 'hide-read');
+document.getElementById('bExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(prog)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'kexue-progress.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+const fileIn = document.getElementById('importFile');
+document.getElementById('bImport').onclick = () => fileIn.click();
+fileIn.onchange = () => {
+  const f = fileIn.files[0]; if (!f) return;
+  f.text().then(t => { try { const d = JSON.parse(t); Object.assign(prog, d); save(); refresh(); } catch (e) { alert('文件格式不对'); } });
+};
+const nav = document.getElementById('nav');
+document.getElementById('menu').onclick = () => nav.classList.toggle('open');
+nav.addEventListener('click', e => { if (e.target.closest('a')) nav.classList.remove('open'); });
+const links = {}; nav.querySelectorAll('a').forEach(a => links[a.getAttribute('href').slice(1)] = a);
+const obs = new IntersectionObserver(es => {
+  es.forEach(en => { if (en.isIntersecting) {
+    Object.values(links).forEach(a => a.classList.remove('active'));
+    const a = links[en.target.id]; if (a) { a.classList.add('active'); a.scrollIntoView({block: 'nearest'}); }
+  }});
+}, {rootMargin: '-70px 0px -70% 0px'});
+document.querySelectorAll('main > section').forEach(s => obs.observe(s));
+function setHH(){ document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px'); }
+window.addEventListener('resize', setHH); setHH();
+refresh();
+</script>
+</body>
+</html>
