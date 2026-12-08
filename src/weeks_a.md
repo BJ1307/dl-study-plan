@@ -1,4 +1,4 @@
-=== 0 | 流模型与专家问题 | 12/7–12/13 | 约 14 小时（主线 5、COS 511 5、科学空间 ★ 3、配置环境 1）
+=== 0 | 流模型与专家问题 | 12/7–12/13 | 约 19 小时（主线 5、COS 511 5、科学空间 ★ 3、配置环境 1、代码实战 5）
 > **引子：** 两条线从同一个问题开始：怎样用几行公式算出复杂对象的"分数"。主线是第 7 讲的变量替换公式，COS 511 是第 1–2 讲的专家问题和 Hedge。两者在"指数加权"上第一次重合：softmax 就是 Hedge 的权重，第 15 周它会以 π⋆ ∝ π_ref·exp(r/β) 的样子再出现。
 >
 > **科学空间的作用：**
@@ -32,6 +32,20 @@
      - 模拟 200 次得到 125.6 ± 0.5，所以上界只差一个常数。
 - **作业：** 【原题】OCO 书 1.5 节习题。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 在二维 two-moons 数据上从零写一个 RealNVP（仿射耦合层，掩码交替），log-det 用主线推导 3 的 −Σ log σ。正确性检验：在 [−4, 4]² 上取 400×400 网格，Σ p(x)·Δx·Δy 应接近 1。
+- **调参：** 耦合层数 K ∈ {2, 4, 8} × 隐层宽度 {64, 256} × 学习率 {1e-4, 3e-4, 1e-3}，画测试 NLL。再把 log σ 的 tanh 截断去掉，看大学习率下是否出现 NaN。
+- **COS 511 实验：** N = 100、T = 10⁴ 的 Hedge，η ∈ {0.003, 0.01, 0.03, 0.061, 0.1, 0.3, 1, 3}，两种损失序列各重复 20–40 次（数字是我用代码跑出来的）：
+  - 全部专家都是 Bernoulli(½)：regret 都在 125–130 左右，与 η 无关。原因是权重只依赖过去，本轮的期望损失恒为 ½。
+  - 专家 1 是 Bernoulli(0.45)，其余 Bernoulli(½)：η = 0.003 时约 480；最坏情况最优的 η* = √(8 ln N/T) = 0.061 时约 92；η 在 0.3–3 之间约 35–45。
+  - 结论：理论 η* 是为最坏情况调的，遇到有信号的实例就偏保守。
+- **ARENA（新增）：** [0.1 Ray Tracing](https://learn.arena.education/chapter0_fundamentals/01_ray_tracing/)（批量张量运算和 einops）、[0.4 Backprop](https://learn.arena.education/chapter0_fundamentals/04_backprop/)（自己写一个 autograd）。
+- **选做：**
+  - [micrograd](https://github.com/karpathy/micrograd)，以及 [Zero to Hero](https://karpathy.ai/zero-to-hero.html) 的 makemore 第 4 讲（手写反向传播）。
+  - [CS231n 作业 1](https://cs231n.github.io/assignments2026/assignment1/)：kNN、softmax、两层网络，手推梯度并做梯度检验。
+- **交付：** 一张 NLL 扫参表；一张 Hedge 的 regret–η 曲线，两种序列画在同一张图上。
+
 ### 科学空间导读
 
 :::kx
@@ -58,7 +72,7 @@
 
 能讲清"自回归高斯模型为什么是流"，以及 ln N/η 这一项从哪来。
 
-=== 1 | RNN 的梯度与在线梯度下降 | 12/14–12/20 | 约 17 小时（主线 7、COS 511 6、科学空间 ★ 2、支线 LOBSTER 2）
+=== 1 | RNN 的梯度与在线梯度下降 | 12/14–12/20 | 约 22 小时（主线 7、COS 511 6、科学空间 ★ 2、支线 LOBSTER 2、代码实战 5）
 > **引子：** 主线是第 8 讲前半：因果卷积，以及 RNN 梯度按特征值的 T 次方缩放。COS 511 第 3 讲讲 OGD 的 √T regret。第 5 周会看到两者合成同一件事：delta rule 是一步 OGD，它的状态更新又是一个 RNN。
 >
 > **科学空间的作用：**
@@ -91,6 +105,21 @@
   3. 【自出】代入 ηₜ = D/(G√t)，并用 Σ1/√t ≤ 2√T：两项分别是 DG/(2√T) 和至多 DG/√T，合计 (3/2)·DG/√T。乘以 T 就是第 1 题的 (3/2)·GD√T。
   4. 【自出】K = [−1, 1]，gₜ = ±1，模拟 T = 10⁴ 步，确认 regret/√T ≤ 3。事后最优解是 x = −sign(Σgₜ)。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 跟 [Zero to Hero](https://karpathy.ai/zero-to-hero.html) 的 makemore 第 5 讲，写一个分层因果卷积（WaveNet 式）的字符模型（[makemore](https://github.com/karpathy/makemore)）。用主线"动手"里的梯度检验，确认感受野是 16。
+- **调参一（对照推导 2–3）：** 在 copy / adding 这类"长延迟"任务上比较普通 RNN 和 LSTM。
+  - 普通 RNN 的 W_hh 用正交初始化，再乘谱半径 ρ ∈ {0.9, 1.0, 1.1}。
+  - 梯度裁剪阈值取 {0.1, 1, 10, 不裁}。
+  - LSTM 的遗忘门偏置取 {0, 1, 3}。
+  - 记录每组能学会的最大延迟。按推导 2，ρ = 0.9 时 50 步后梯度只剩 0.005，ρ = 1.1 时放大到 117；裁剪只对后者有用。
+- **调参二：** WaveNet 的膨胀率用 {1, 2, 4, 8} 和 {1, 1, 1, 1} 两种方案，参数量相同，比较验证损失。
+- **COS 511 实验：** 第 3 讲推导 4 的 OGD，步长改成 ηₜ = c·D/(G√t)，c ∈ {0.1, 0.3, 0.71, 1, 3, 10}。
+  - 界变成 (1/c + 2c)·√T，在 c = 1/√2 时最小，为 2.83√T。
+  - 随机 ±1 梯度下，各个 c 的 regret/√T 均值都约 0.80，与 c 无关：因为 E[gₜxₜ] = 0，regret ≈ E|Σgₜ| ≈ √(2T/π)，而 √(2/π) = 0.798。这和第 0 周 Hedge 的 iid 情形是同一个道理。
+- **ARENA（新增）：** [0.2 CNNs & ResNets](https://learn.arena.education/chapter0_fundamentals/02_cnns/)（因果卷积的前置）、[0.5.1 VAEs](https://learn.arena.education/chapter0_fundamentals/51_vaes/)（配科学空间 [5383](https://kexue.fm/archives/5383) 的重参数技巧）。
+- **交付：** "能学会的最大延迟"随 ρ、裁剪阈值、遗忘门偏置变化的表。
+
 ### 科学空间导读
 
 :::kx
@@ -114,7 +143,7 @@
 
 说清梯度消失和 √T 分别由什么决定；能指出 9902 和 OCO 书 3.1 节证的是同一个定理。
 
-=== 2 | LSTM、word2vec 与离线凸优化 | 12/21–12/27（圣诞周） | 约 16 小时（主线 7、COS 511 5、科学空间 ★ 3、beam search 代码 1）
+=== 2 | LSTM、word2vec 与离线凸优化 | 12/21–12/27（圣诞周） | 约 22 小时（主线 7、COS 511 5、科学空间 ★ 3、beam search 代码 1、代码实战 6）
 > **引子：** 主线是第 8 讲后半：LSTM、word2vec、beam search。COS 511 第 4 讲讲离线凸优化，吴翼作业 1 也在这周做，用的是同一套工具。
 >
 > **科学空间这周最密，五篇 ★ 正好覆盖第 8 讲后半：**
@@ -152,6 +181,23 @@
   2. 【自出】½(x₁² + 100x₂²)，要把误差降到 10⁻⁶ 约需 100·ln(10⁶) ≈ 1382 步。
   3. 【复现·科学空间】把动量 SGD 写成二阶 ODE 的离散化（[5655](https://kexue.fm/archives/5655)）。读完对照：步长 1/β 对应 ODE 的哪个时间尺度？
 - **作业：** 【原题】吴翼[作业 1](https://openpsi-project.github.io/DeepLearning2025/static_files/homework/Homework_1__2025.pdf)：下降引理、梯度下降收敛、动量反例、牛顿法二次收敛。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** [CS224N 作业 2](https://web.stanford.edu/class/cs224n/assignments_w26/a2.pdf) 的 word2vec 部分：手推并实现 SGNS 的梯度，对应主线推导 2。
+- **调参（验证主线推导 6）：** 在一个小语料上训练 SGNS，负样本数 k ∈ {1, 5, 15}，维度取足够大（≥ 300），训练到收敛。
+  - 对高频词对画 u·v 对 PMI 的散点图。预期斜率接近 1，截距是 −ln k；k 从 1 换到 5，整体下移 ln 5 = 1.61。
+  - 把维度降到 {25, 50}，偏离会变大：低秩约束下，不能让每一对词都取到各自的最优点。
+- **COS 511 实验（第 4 讲推导 2 的二次函数）：** ½(x₁² + 100x₂²)，从 (1, 1) 出发，把 f 降到初值的 10⁻⁶。我用代码跑出的步数：
+  - GD（η = 1/β）：458 步。比推导 2 的上界 1382 少，因为 η = 1/β 一步就把 x₂ 方向清零，x₁ 方向的 f 每步按 (1 − 1/κ)² 收缩。
+  - heavy-ball 取理论最优 η = 4/(√L + √μ)² = 0.0331、β = ((√κ − 1)/(√κ + 1))² = 0.669：58 步。
+  - Nesterov（η = 1/L，动量 (√κ − 1)/(√κ + 1) = 0.818）：63 步。
+  - 再把 η、β 在最优值附近各偏 ±30%，看步数对哪个更敏感。
+- **ARENA（新增）：** [0.3 Optimization](https://learn.arena.education/chapter0_fundamentals/03_optimization/)：手写 SGD、动量、Adam，用 W&B 做超参扫描。
+- **选做（圣诞周时间多时）：**
+  - [编程项目 4](https://openpsi-project.github.io/DeepLearning2025/static_files/courseproject/CodingProject4_2024.zip) 的 LSTM 部分；CS224N 作业 2 的后半，依存句法分析。
+  - MIT [6.S184](https://diffusion.csail.mit.edu/2026/) 的三个 lab。flow matching 训练的是连续时间的流，不需要第 0 周那样算 log-det，正好和第 0 周对照。
+- **交付：** u·v 对 PMI 的散点图（三个 k 叠在一起）；三种优化器的步数表。
 
 ### 科学空间导读
 
@@ -196,7 +242,7 @@ N 8711 |
 
 beam search 能跑；能从 SGNS 的目标函数推出 PMI − ln k；能解释条件数为 100 的二次函数为什么要大约 1400 步。
 
-=== 3 | 注意力、位置编码与强凸 OCO | 12/28–1/3 | 约 17 小时（主线 7、COS 511 6、科学空间 ★ 4）
+=== 3 | 注意力、位置编码与强凸 OCO | 12/28–1/3 | 约 22 小时（主线 7、COS 511 6、科学空间 ★ 4、代码实战 5）
 > **引子：** 主线是第 9 讲前半：√d 缩放、位置编码、完整推出 RoPE。COS 511 第 5 讲讲强凸带来的对数 regret，两边的共同点是"曲率决定速度"。
 >
 > **科学空间这周是主力：**
@@ -228,6 +274,19 @@ beam search 能跑；能从 SGNS 的目标函数推出 PMI − ln k；能解释�
   2. 【自出】fₜ(x) = (x − aₜ)²，x ∈ [−1, 1]，aₜ = ±1：α = 2、G = 4，T = 10⁴ 时上界约 40.8。比较 1/(αt) 和 1/√t 两种步长的实际 regret。
   3. 【复现】SGD 的收敛率（OCO 书 3.4 节）。
 - **作业：** 【原题】2019 年[作业 1](https://drive.google.com/open?id=1ofqeXmLS-Q0cB78Z5A2eKTYnKxnkHjE-)。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** [CMU 11-711 作业 1：Build Your Own LLaMa](https://cmu-l3.github.io/anlp-spring2026/assignments/assignment1)，实现 RoPE、注意力和 Llama 块，再用它做分类和生成。RoPE 写完先做单元检验：随机取 q、k，验证 ⟨R_m q, R_n k⟩ 只依赖 n − m（推导 3）。
+- **调参一（验证推导 1）：** 初始化时 n = 128 个 key，q、k ~ N(0, I)。我用代码跑出的结果：
+  - 不缩放：d = 16、64、256 时，最大注意力权重平均为 0.53、0.77、0.89，熵为 1.63、0.67、0.29。
+  - 除以 √d：最大权重都约 0.07，熵约 4.37，与 d 无关（上限是 ln 128 = 4.85）。
+- **调参二：** 在 [Karpathy 的 GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) 上训练，d_head ∈ {16, 64, 256} × {缩放, 不缩放} × 学习率 {3e-4, 1e-3, 3e-3}，标出不缩放时哪些组合不收敛。
+- **大作业（新增）：** [CS224N 作业 3](https://web.stanford.edu/class/cs224n/assignments_w26/a3.pdf)：自注意力的数学题，加一个 Transformer 的代码实现和训练。
+- **选做：**
+  - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer)。
+  - [Princeton COS 484 作业 3](https://princeton-nlp.github.io/cos484/assignments/a3_s26.pdf) 第 2 题：时间序列上的掩码自注意力，和订单流支线直接相关。
+- **交付：** 注意力熵对 d 的曲线（缩放、不缩放两条）；扫参的发散区域图。
 
 ### 科学空间导读
 

@@ -1,4 +1,4 @@
-=== 12 | 分布式训练、量化与无投影方法 | 3/1–3/7 | 约 18 小时（主线 10、COS 511 5、科学空间 ★ 3）
+=== 12 | 分布式训练、量化与无投影方法 | 3/1–3/7 | 约 23 小时（主线 10、COS 511 5、科学空间 ★ 3、代码实战 5）
 > **引子：** 主线讲 DDP、FSDP、张量并行和量化，COS 511 第 13 讲讲 Frank–Wolfe。
 >
 > **科学空间这周有两条线：**
@@ -42,6 +42,16 @@
      - 配读 [10922](https://kexue.fm/archives/10922)。
 - **作业：** 【原题】2019 年[作业 4](https://drive.google.com/file/d/1I71WsC5jq225GYCc1T1dNsyfWbX0Qafq/view)。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **热身（新增）：** [LLM-Training-Puzzles](https://github.com/srush/LLM-Training-Puzzles)：在模拟器里安排数据并行、ZeRO、流水线的通信和显存。
+- **实现：** 读 [picotron](https://github.com/huggingface/picotron)。数据、张量、流水线、上下文四种并行各占一个文件，每个都不到 300 行。没有多卡就用它的 CPU 模式（`--use_cpu`），跑一个 2×2×2 的 3D 并行。配读 [Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)。
+- **调参一（量化的账）：** int4 分组量化，每组另存一个 fp16 缩放因子，平均每个权重占 4 + 16/g 比特：g = 32、64、128 时为 4.5、4.25、4.125。扫 {int8, int4, int3} × g ∈ {32, 64, 128, 整行}，画"比特/权重–困惑度"曲线。
+- **调参二：** AWQ 的核心步骤本身就是一次超参搜索：缩放取 s = s_X^α，在 α ∈ [0, 1] 上网格搜索，让量化误差最小。复现这一步，画误差对 α 的曲线。
+- **大作业（新增）：** [MIT 6.5940](https://hanlab.mit.edu/courses/2024-fall-65940) 的剪枝和量化 lab；AWQ 的参考实现见 [llm-awq](https://github.com/mit-han-lab/llm-awq)。
+- **COS 511 实验（无投影方法）：** 在核范数球约束下做矩阵补全，比较 Frank–Wolfe 和投影梯度。Frank–Wolfe 每步只要求最大奇异向量，投影要做完整 SVD。比较每步耗时和收敛曲线。
+- **交付：** 比特/权重–困惑度曲线；AWQ 的误差–α 曲线。
+
 ### 科学空间导读
 
 :::kx
@@ -73,7 +83,7 @@
 
 算出 8 卡 FSDP 训练 7B 的显存和通信量；讲清"Muon 是谱范数球上的 LMO，Newton–Schulz 让它便宜"。
 
-=== 13 | MDP 与值迭代 | 3/8–3/14 | 约 16 小时（主线 8、COS 511 6、科学空间 ★ 2）
+=== 13 | MDP 与值迭代 | 3/8–3/14 | 约 21 小时（主线 8、COS 511 6、科学空间 ★ 2、代码实战 5）
 > **引子：** 主线和 COS 511 第 14 讲完全重合：同一个 Bellman 方程，一边从动态规划看，一边从线性规划和对偶看（第 8 周读过的 6280 这周回头看）。
 >
 > **科学空间给出两个视角：**
@@ -104,6 +114,14 @@
   1. 【复现】把 RL 写成线性规划（控制书 3.3.1 节）。
   2. 【自出】给两状态 MDP 加第二个动作，用 scipy 解线性规划，结果和值迭代一致。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **调参一（验证推导 1）：** 值迭代把误差降到 1% 需要 ⌈ln 0.01/ln γ⌉ 轮：γ = 0.9、0.99、0.999 时为 44、459、4603。在做市 MDP 上实测，和公式对照。
+- **调参二：** 用 [CleanRL](https://github.com/vwxyzjn/cleanrl) 的单文件 dqn.py 在 CartPole 上扫：目标网络更新间隔 {1, 500, 5000} 步 × 回放缓冲 {10³, 10⁴, 10⁵} × ε 衰减长度。每组至少 5 个种子，报告均值和置信区间（第 20 周会讲为什么必须这样做）。
+- **大作业（新增）：** [CS224R 作业 2](https://cs224r.stanford.edu/material/hw2/CS224R_2026_Homework_2.pdf) 第 1 题：网格世界上的表格 Q-learning，换三种奖励设定，解释学到的路径。这一题本身就是一次"奖励设计的扫参"。
+- **ARENA（新增）：** [1.5.3 OthelloGPT](https://learn.arena.education/chapter1_transformer_interp/33_othellogpt/)：用线性探针从模型内部读出棋盘状态。"模型里有没有世界状态"，问的正是 MDP 里"状态"的含义。
+- **交付：** 轮数–γ 表（实测与公式）；DQN 超参网格的学习曲线，带置信带。
+
 ### 科学空间导读
 
 :::kx
@@ -120,7 +138,7 @@
 
 同一个 MDP 能用值迭代、线性规划、生成函数三种方式写出解；能证明值迭代收敛。
 
-=== 14 | 策略梯度与镜像下降 | 3/15–3/21 | 约 18 小时（主线 9、COS 511 6、科学空间 ★ 3）
+=== 14 | 策略梯度与镜像下降 | 3/15–3/21 | 约 24 小时（主线 9、COS 511 6、科学空间 ★ 3、代码实战 6）
 > **引子：** 主线讲策略梯度、baseline、GAE、PPO；COS 511 第 15 讲讲线性动力系统，同时，以熵为正则的镜像下降就是 softmax 策略的乘性更新。这是两门课理论上最深的一次交汇。
 >
 > **科学空间这周的四篇 ★ 是一条完整的链：**
@@ -156,6 +174,19 @@
   2. 【自出】A = [[1.1, 0], [0, 0.5]]，B = (1, 0)ᵀ。A − BK 稳定，当且仅当 k₁ ∈ (0.1, 2.1)，k₂ 任意。
 - 重读第 5 周的 [10114](https://kexue.fm/archives/10114)，它用的是同一套 x′ = Ax + Bu 记号。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **大作业（新增）：** [CS285 作业 2](https://rail.eecs.berkeley.edu/deeprlcourse/static/homeworks/hw2.pdf)（[代码](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/main/hw2)，配[第 3 次习题课笔记](https://rail.eecs.berkeley.edu/deeprlcourse/static/sections/section-3.pdf)）。作业自带四组扫参：
+  - CartPole：批大小 × reward-to-go × 优势归一化，共 8 组；
+  - HalfCheetah：有无价值基线，以及基线的步数和学习率；
+  - LunarLander：GAE 的 λ ∈ {0, 0.95, 0.98, 0.99, 1}；
+  - InvertedPendulum：自由调参，在 10 万步内达到回报 1000。
+- **实现：** 对照 [CleanRL 的 PPO 文档](https://docs.cleanrl.dev/rl-algorithms/ppo/)和 [HF Deep RL 第 8 单元](https://huggingface.co/learn/deep-rl-course/unit8/hands-on-cleanrl)，逐行检查你在主线里写的 PPO。
+- **调参：** clip ε ∈ {0.1, 0.2, 0.3} × GAE λ ∈ {0.9, 0.95, 0.99} × 每批更新轮数 {4, 10}，同时记录 approx_kl 和 clipfrac。λ 控制偏差和方差的取舍：λ → 1 是蒙特卡洛回报，无偏但方差大；λ → 0 是一步 TD，方差小，但受价值函数误差的影响。
+- **COS 511 实验（推导 1：镜像下降）：** 3 臂 bandit，softmax 策略。比较普通策略梯度（直接对 logits 做梯度上升）和自然策略梯度 π₊ ∝ π·exp(η·A)，后者就是推导 1 的 KL 镜像下降，也就是 Hedge。初值让最优臂的概率很小，看普通策略梯度会不会在平台上卡很久。
+- **ARENA（新增）：** [2.3.2 Goal Misgeneralization](https://learn.arena.education/chapter2_rl/032_goal_misgen/)。
+- **交付：** CS285 作业 2 的报告；PPO 超参网格的回报曲线和 approx_kl 曲线。
+
 ### 科学空间导读
 
 :::kx
@@ -175,7 +206,7 @@
 
 从零推出 REINFORCE 和最优 baseline；讲清 Hedge、镜像下降、PPO 里 KL 约束三者的关系。
 
-=== 15 | RLHF 与 LQR | 3/22–3/28 | 约 18 小时（主线 9、COS 511 5、科学空间 ★ 4）
+=== 15 | RLHF 与 LQR | 3/22–3/28 | 约 23 小时（主线 9、COS 511 5、科学空间 ★ 4、代码实战 5）
 > **引子：** 主线讲 Bradley–Terry 奖励模型和带 KL 正则的 RLHF。π⋆ ∝ π_ref·exp(r/β) 就是第 0、7、14 周反复出现的那一步 Hedge 更新，这是 COS 511 对这份计划最大的回报。COS 511 第 16 讲讲 LQR。
 >
 > **科学空间补两块：**
@@ -204,6 +235,19 @@
 - **材料：** 控制书第 5 章；2024 年 scribe [第 19–20 讲](https://drive.google.com/file/d/1mzm4bSKTZv26B8NzMplTtYsGW7SJ_y9x/view)
 - **推导：** 【自出】标量 LQR：x′ = x + u，单步代价 x² + u²。Riccati 方程化为 P² − P − 1 = 0，P = 1.618；最优增益 K = P/(1+P) = 0.618，闭环系数 0.382。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 从零写 LoRA（[Raschka 的从零系列](https://sebastianraschka.com/from-scratch/)里有 LoRA 和 DoRA），在 [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) 上做 SFT，用 [smol-course](https://huggingface.co/learn/smol-course/) 指令微调单元里 TRL 的结果作对照。
+- **调参一：** LoRA 秩 r ∈ {4, 16, 64} × 学习率 {1e-4, 3e-4, 1e-3}，α/r 固定，再和全参数微调比较。记下每组可训练参数的比例。
+- **调参二（验证 π⋆ ∝ π_ref·exp(r/β)）：** 4 个动作，π_ref 均匀，r = (1, 0.5, 0, 0)。闭式解：
+  - β = 0.1：π⋆ = (0.993, 0.007, 0, 0)，E[r] = 0.997，KL = 1.345。
+  - β = 1：π⋆ = (0.427, 0.259, 0.157, 0.157)，E[r] = 0.556，KL = 0.092。
+  - 用梯度上升直接优化 E[r] − β·KL，确认收敛到闭式解，且目标值等于 β·log Z。
+  - 然后在 ARENA 2.4.1 里扫 KL 系数 β ∈ {0.01, 0.1, 0.5}，画"奖励–KL"前沿。
+- **COS 511 实验（LQR）：** 标量 A = B = Q = R = 1，Riccati 迭代收敛到 P = 1.618（黄金比例），增益 0.618。再扫 R ∈ {0.1, 1, 10}，看控制力度怎样随控制代价变化。
+- **选做：** [UIUC ECE 498JH](https://courses.grainger.illinois.edu/ECE498JH) 的后训练 MP。
+- **交付：** LoRA 秩–损失表；奖励–KL 前沿图。
+
 ### 科学空间导读
 
 :::kx
@@ -230,7 +274,7 @@
 
 三行推出 π⋆，并指出它和最大熵分布是同一个计算。
 
-=== 16 | DPO 与在线控制 | 3/29–4/4 | 约 17 小时（主线 9、COS 511 5、科学空间 ★ 3）
+=== 16 | DPO 与在线控制 | 3/29–4/4 | 约 22 小时（主线 9、COS 511 5、科学空间 ★ 3、代码实战 5）
 > **引子：** 主线讲幻觉、RAG、DPO；COS 511 第 17 讲讲 GPC。两者用的是同一个技巧：换一种参数化，让问题变得好解。DPO 把奖励换成策略的对数比，GPC 把控制器换成扰动反馈。
 >
 > **科学空间补三块：**
@@ -262,6 +306,18 @@
 - **推导：**
   1. 【自出】控制器写成 uₜ = −Kxₜ + Σᵢ Mᵢ·wₜ₋ᵢ，证明 xₜ 关于 M 是线性的，所以二次代价关于 M 是凸的。
   2. 【复现】GPC 的 regret 界（控制书第 7 章）。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 用 [TRL 的 DPOTrainer](https://huggingface.co/docs/trl/main/en/dpo_trainer) 在第 15 周的 SFT 模型上做 DPO，并和你在作业 5 里从零写的 dpo_loss 逐个 batch 对齐数值。
+- **调参：** β ∈ {0.01, 0.1, 0.5} × 三档学习率。记录：
+  - chosen 和 rejected 的隐式奖励 β·log(π/π_ref)，以及两者之差（margin）；
+  - KL(π‖π_ref)；
+  - chosen 回答本身的对数概率是不是也在下降——margin 变大，不等于 chosen 变得更可能。
+  - 再换 TRL 支持的其他损失（如 IPO）各跑一次。
+- **COS 511 实验（在线控制）：** x′ = 0.9x + u + w，扰动 w 取正弦序列而不是随机噪声。比较固定 LQR 增益和控制书里基于扰动的在线控制器（GPC）的累积代价。
+- **ARENA（新增）：** [1.3.1 Linear Probes](https://learn.arena.education/chapter1_transformer_interp/11_probing/)：逐层训练线性探针，L2 正则 ∈ {10⁻⁴, 10⁻², 1}，看信息在哪一层最"线性可读"。
+- **交付：** β 扫描下的 margin、chosen 对数概率、KL 三条曲线。
 
 ### 科学空间导读
 

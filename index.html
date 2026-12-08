@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>深度学习 × COS 511 × 科学空间｜24 周自学计划</title>
+<title>深度学习 × COS 511 × 科学空间 × 代码实战｜24 周自学计划</title>
 <style>
 :root{
   --bg:#fbfaf7; --panel:#ffffff; --ink:#1f2328; --muted:#6a6f76; --line:#e6e2da;
@@ -47,6 +47,8 @@ section{padding-top:8px; border-bottom:1px solid var(--line); padding-bottom:28p
 h1{font-size:30px; line-height:1.3; margin:28px 0 6px}
 h2{font-size:24px; line-height:1.35; margin:30px 0 4px}
 h3{font-size:19px; margin:26px 0 8px; padding-left:10px; border-left:3px solid var(--accent)}
+h3.lab{border-left-color:var(--tF)}
+h3.lab + ul{background:color-mix(in srgb,var(--tF) 6%,transparent); border-radius:8px; padding:10px 14px 10px 34px}
 h4{font-size:15px; margin:18px 0 4px; color:var(--muted); font-weight:600}
 .meta{color:var(--muted); font-size:14px; margin:0 0 14px}
 blockquote{margin:14px 0; padding:12px 18px; background:var(--quote); border-left:4px solid var(--accent);
@@ -100,7 +102,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <body>
 <header><div class="hwrap">
   <button id="menu" aria-label="目录">☰ 目录</button>
-  <div class="brand">24 周自学计划<small>吴翼深度学习 × COS 511 × 科学空间</small></div>
+  <div class="brand">24 周自学计划<small>吴翼深度学习 × COS 511 × 科学空间 × 代码实战</small></div>
   <span class="pill">★ <b id="pStar">0</b>/<span id="tStar">0</span></span>
   <span class="pill">全部 <b id="pAll">0</b>/<span id="tAll">0</span></span>
   <div class="bar" title="科学空间阅读进度"><i id="barAll"></i></div>
@@ -137,25 +139,26 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <a href="#w20"><span class="nw">W20</span> 评估的统计学 <span class="wkprog" data-week="20"></span></a>
 <a href="#w21"><span class="nw">W21</span> 对齐科学与 COS 511 复习 <span class="wkprog" data-week="21"></span></a>
 <a href="#w22"><span class="nw">W22</span> 收尾与自测期末 <span class="wkprog" data-week="22"></span></a>
-<a href="#w23"><span class="nw">W23</span> 综合项目，五选一</a>
+<a href="#w23"><span class="nw">W23</span> 综合项目，七选一</a>
 <a href="#standards">学会的标准</a>
 <a href="#checklist">清单（461 篇）</a>
 </nav>
 <main>
 <section id="overview">
-<h1>深度学习 × COS 511 × 科学空间：24 周自学计划</h1>
-<p class="hero">2026-12-07 至 2027-05-23 · 每周 17–20 小时</p>
+<h1>深度学习 × COS 511 × 科学空间 × 代码实战：24 周自学计划</h1>
+<p class="hero">2026-12-07 至 2027-05-23 · 每周 19–24 小时（含代码实战）</p>
 <h2>这份计划是什么</h2>
 <p>24 周（2026-12-07 至 2027-05-23）的自学计划，三条线同时推进：</p>
 <ul>
-<li><strong>主线：</strong> 以清华吴翼《深度学习》2025 第 7–10 讲为理论骨架，配合 CS336 作业 1–5、ARENA 第 0–4 章、Tri Dao 的 COS 597A（重点是 KV cache 和推理系统）、CME 295、Chi Jin 的强化学习课。凡是吴翼课里没有的内容，都标了 <strong>（新增）</strong>。</li>
+<li><strong>主线：</strong> 以清华吴翼《深度学习》2025 第 7–10 讲为理论骨架，配合 CS336 作业 1–5、ARENA 全部 39 节、Tri Dao 的 COS 597A（重点是 KV cache 和推理系统）、CME 295、Chi Jin 的强化学习课。凡是吴翼课里没有的内容，都标了 <strong>（新增）</strong>。</li>
 <li><strong>COS 511：</strong> Hazan 的理论机器学习，按 2026 年 19 讲视频完整嵌入，附教材、往年 scribe 笔记和作业链接。</li>
 <li><strong>科学空间（kexue.fm）：</strong> 苏剑林的博客。全站与数学、机器学习、大模型相关的文章共 823 篇，这里排进了 <strong>461 篇</strong>，每篇都落到具体某一周，并附导读。</li>
 </ul>
-<p>每周都有四部分：</p>
+<p>每周都有五部分：</p>
 <ol>
 <li><strong>引子：</strong> 本周主题、主线和 COS 511 的联系、科学空间的作用、哪些是新增内容。</li>
 <li><strong>推导：</strong> 每道都标了来源，见下方标注规则。</li>
+<li><strong>代码实战与调参（新增）：</strong> 一个实现，加一组和本周推导对应的扫参，再配上课程大作业和 ARENA 章节。见下方&quot;代码实战怎么做&quot;。</li>
 <li><strong>科学空间导读：</strong> 本周的阅读顺序，以及每篇的导读。</li>
 <li><strong>过关标准：</strong> 读完这周应该能讲清什么。</li>
 </ol>
@@ -172,7 +175,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ul>
 </li>
 </ul>
-<p><strong>工作量：</strong> 只读 ★，每周 17–20 小时（主线 + COS 511 + 科学空间 ★）。461 篇全读，每周要再多 8–10 小时，不现实。所以 ☆ 每周挑两三篇，支线留到有余力时读，或者把计划拉长到 32 周左右。</p>
+<p><strong>工作量：</strong> 只读 ★，每周 17–20 小时（主线 + COS 511 + 科学空间 ★）；加上代码实战，每周 19–24 小时，每周标题里写了细分。461 篇全读，每周要再多 8–10 小时，不现实。所以 ☆ 每周挑两三篇，支线留到有余力时读。如果每周只有 15 小时左右，把计划拉长到 32 周左右：每三周插一周，专门补代码实战。</p>
 <p><strong>关于导读的依据：</strong> 9902、9070、10542、7737 四篇我核对过原文公式；其余文章的导读依据标题和开头约 700 字。2025 年以后的新文章，精读时以原文为准。</p>
 <h2>怎么读科学空间</h2>
 <p>苏剑林的文章几乎都是同一个结构：从一个最简单的事实出发，经过两三步变形，推到一个结论。所以：</p>
@@ -193,6 +196,23 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <p><strong>不要用脚本批量下载。</strong> 网站会封批量抓取的 IP，用浏览器一篇篇看没有问题。</p>
 </li>
 </ol>
+<h2>代码实战怎么做</h2>
+<p>每周的&quot;代码实战与调参&quot;一节都按同一个结构写：</p>
+<ul>
+<li><strong>实现：</strong> 本周必做的一段代码，通常是课程大作业或经典仓库里的一部分。</li>
+<li><strong>调参：</strong> 扫哪些超参、画什么图、理论预言会看到什么。凡是标明&quot;我用代码跑出来的&quot;数字，都是我实际模拟过的；需要真训练模型的实验，只给理论上的定性预期，结果以你实测为准。</li>
+<li><strong>大作业：</strong> Stanford、Berkeley、CMU、MIT、UW 等课程的作业，放在和理论最对得上的那一周。</li>
+<li><strong>ARENA：</strong> 39 节全部排进来了，每节放在哪一周，见「材料总表」里的对照表。</li>
+<li><strong>交付：</strong> 这周要留下的图或表。第 22 周把它们汇总成一个代码作品集。</li>
+</ul>
+<p>四条规矩：</p>
+<ol>
+<li><strong>先写预期，再跑实验。</strong> 把理论预言写在实验记录的第一行，跑完再对照。</li>
+<li><strong>在相同预算下比较。</strong> 比的是相同 token 数、相同 GPU 时间下的结果，不是相同步数。</li>
+<li><strong>结论至少 3 个种子。</strong> 单次运行的差异，常常小于种子之间的波动（第 20 周会讲怎样量化）。</li>
+<li><strong>全部记到 W&amp;B</strong>（ARENA 0.3 会教用法），每个实验一个 project。</li>
+</ol>
+<p>四次真实训练：第 8 周 TinyStories 消融和 GPT-2 124M 复现，第 15–16 周 SmolLM2 的 SFT 和 DPO，第 17 周的 GRPO，第 23 周的 nanochat 或速通消融（选做）。</p>
 <h2>标注规则</h2>
 <ul>
 <li><strong>【原题】</strong>：现成题库里的题，附链接。</li>
@@ -221,15 +241,15 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </tr>
 <tr>
 <td>周四–周五</td>
-<td>作业和代码</td>
+<td>作业，以及代码实战的&quot;实现&quot;部分</td>
 </tr>
 <tr>
 <td>周六</td>
-<td>COS 511 视频和推导</td>
+<td>把扫参在后台跑起来；同时看 COS 511 视频、做推导</td>
 </tr>
 <tr>
 <td>周日</td>
-<td>科学空间 ★、过关自测、整理推导卡片</td>
+<td>整理扫参结果、科学空间 ★、过关自测、整理推导卡片</td>
 </tr>
 </tbody>
 </table>
@@ -364,11 +384,247 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </tr>
 </tbody>
 </table>
+<h2>代码实战：ARENA 39 节放在哪一周</h2>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>周</th>
+<th>节</th>
+<th>周</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/00_prereqs/" target="_blank" rel="noopener">0.0 Prerequisites</a></td>
+<td>0</td>
+<td><a href="https://learn.arena.education/chapter2_rl/01_intro_rl/" target="_blank" rel="noopener">2.1 Intro to RL</a></td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/01_ray_tracing/" target="_blank" rel="noopener">0.1 Ray Tracing</a></td>
+<td>0</td>
+<td><a href="https://learn.arena.education/chapter2_rl/21_dqn/" target="_blank" rel="noopener">2.2.1 DQN</a></td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/02_cnns/" target="_blank" rel="noopener">0.2 CNNs &amp; ResNets</a></td>
+<td>1</td>
+<td><a href="https://learn.arena.education/chapter2_rl/22_vpg/" target="_blank" rel="noopener">2.2.2 VPG</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/03_optimization/" target="_blank" rel="noopener">0.3 Optimization</a></td>
+<td>2</td>
+<td><a href="https://learn.arena.education/chapter2_rl/03_ppo/" target="_blank" rel="noopener">2.3 PPO</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/04_backprop/" target="_blank" rel="noopener">0.4 Backprop</a></td>
+<td>0</td>
+<td><a href="https://learn.arena.education/chapter2_rl/032_goal_misgen/" target="_blank" rel="noopener">2.3.2 Goal Misgeneralization</a></td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/51_vaes/" target="_blank" rel="noopener">0.5.1 VAEs</a></td>
+<td>1</td>
+<td><a href="https://learn.arena.education/chapter2_rl/04_rlhf/" target="_blank" rel="noopener">2.4.1 RLHF</a></td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter0_fundamentals/52_gans/" target="_blank" rel="noopener">0.5.2 GANs</a></td>
+<td>8</td>
+<td><a href="https://learn.arena.education/chapter2_rl/042_rlvr/" target="_blank" rel="noopener">2.4.2 RLVR</a></td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/01_transformers/" target="_blank" rel="noopener">1.1 Transformers</a></td>
+<td>3–4</td>
+<td><a href="https://learn.arena.education/chapter2_rl/043_rlaif/" target="_blank" rel="noopener">2.4.3 RLAIF</a></td>
+<td>16</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/02_intro_mech_interp/" target="_blank" rel="noopener">1.2 Intro to Mech Interp</a></td>
+<td>8</td>
+<td><a href="https://learn.arena.education/chapter2_rl/05_mcts_alphazero/" target="_blank" rel="noopener">2.5 MCTS &amp; AlphaZero</a></td>
+<td>17</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/11_probing/" target="_blank" rel="noopener">1.3.1 Linear Probes</a></td>
+<td>16</td>
+<td><a href="https://learn.arena.education/chapter3_llm_evals/01_intro_evals/" target="_blank" rel="noopener">3.1 Intro to Evals</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/12_function_vectors/" target="_blank" rel="noopener">1.3.2 Function Vectors</a></td>
+<td>6</td>
+<td><a href="https://learn.arena.education/chapter3_llm_evals/02_dataset_gen/" target="_blank" rel="noopener">3.2 Dataset Generation</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/13_saes/" target="_blank" rel="noopener">1.3.3 Sparse Autoencoders</a></td>
+<td>21</td>
+<td><a href="https://learn.arena.education/chapter3_llm_evals/03_running_evals/" target="_blank" rel="noopener">3.3 Running Evals</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/14_activation_oracles/" target="_blank" rel="noopener">1.3.4 Activation Oracles</a></td>
+<td>22</td>
+<td><a href="https://learn.arena.education/chapter3_llm_evals/04_llm_agents/" target="_blank" rel="noopener">3.4 LLM Agents</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/21_ioi/" target="_blank" rel="noopener">1.4.1 Indirect Object Identification</a></td>
+<td>8</td>
+<td><a href="https://learn.arena.education/chapter3_llm_evals/05_ai_control/" target="_blank" rel="noopener">3.5 AI Control</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/22_sae_circuits/" target="_blank" rel="noopener">1.4.2 SAE Circuits</a></td>
+<td>22</td>
+<td><a href="https://learn.arena.education/chapter4_alignment_science/1_emergent_misalignment/" target="_blank" rel="noopener">4.1 Emergent Misalignment</a></td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/31_brackets/" target="_blank" rel="noopener">1.5.1 Balanced Brackets</a></td>
+<td>10</td>
+<td><a href="https://learn.arena.education/chapter4_alignment_science/2_science_misalignment/" target="_blank" rel="noopener">4.2 Science of Misalignment</a></td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/32_grokking/" target="_blank" rel="noopener">1.5.2 Grokking</a></td>
+<td>9</td>
+<td><a href="https://learn.arena.education/chapter4_alignment_science/3_reasoning_models/" target="_blank" rel="noopener">4.3 Reasoning Models</a></td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/33_othellogpt/" target="_blank" rel="noopener">1.5.3 OthelloGPT</a></td>
+<td>13</td>
+<td><a href="https://learn.arena.education/chapter4_alignment_science/4_persona_vectors/" target="_blank" rel="noopener">4.4 Persona Vectors</a></td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/34_superposition/" target="_blank" rel="noopener">1.5.4 Superposition</a></td>
+<td>19</td>
+<td><a href="https://learn.arena.education/chapter4_alignment_science/5_investigator_agents/" target="_blank" rel="noopener">4.5 Investigator Agents</a></td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="https://learn.arena.education/chapter1_transformer_interp/monthly_algorithmic/" target="_blank" rel="noopener">Monthly Algorithmic Problems</a></td>
+<td>23（项目 F）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>代码实战：课程大作业</h2>
+<table>
+<thead>
+<tr>
+<th>课程</th>
+<th>作业</th>
+<th>周</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stanford <a href="https://cs336.stanford.edu/" target="_blank" rel="noopener">CS336</a></td>
+<td>作业 <a href="https://github.com/stanford-cs336/assignment1-basics" target="_blank" rel="noopener">1</a>、<a href="https://github.com/stanford-cs336/assignment2-systems" target="_blank" rel="noopener">2</a>、<a href="https://github.com/stanford-cs336/assignment3-scaling" target="_blank" rel="noopener">3</a>、<a href="https://github.com/stanford-cs336/assignment4-data" target="_blank" rel="noopener">4</a>、<a href="https://github.com/stanford-cs336/assignment5-alignment" target="_blank" rel="noopener">5</a></td>
+<td>6–19（主线）</td>
+</tr>
+<tr>
+<td>Stanford <a href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">CS224N</a></td>
+<td><a href="https://web.stanford.edu/class/cs224n/assignments_w26/a2.pdf" target="_blank" rel="noopener">作业 2</a>（word2vec）、<a href="https://web.stanford.edu/class/cs224n/assignments_w26/a3.pdf" target="_blank" rel="noopener">作业 3</a>（自注意力）</td>
+<td>2、3</td>
+</tr>
+<tr>
+<td>Stanford CS231n</td>
+<td><a href="https://cs231n.github.io/assignments2026/assignment1/" target="_blank" rel="noopener">作业 1</a>、<a href="https://cs231n.github.io/assignments2026/assignment2/" target="_blank" rel="noopener">作业 2</a>、<a href="https://cs231n.github.io/assignments2025/assignment3/" target="_blank" rel="noopener">作业 3（2025）</a></td>
+<td>0、7、5（均为选做）</td>
+</tr>
+<tr>
+<td>Stanford <a href="https://cs224r.stanford.edu" target="_blank" rel="noopener">CS224R</a></td>
+<td><a href="https://cs224r.stanford.edu/material/hw2/CS224R_2026_Homework_2.pdf" target="_blank" rel="noopener">作业 2</a>（Q-learning、PPO、离策略 actor-critic）</td>
+<td>13、18</td>
+</tr>
+<tr>
+<td>Stanford <a href="https://web.stanford.edu/class/cs234" target="_blank" rel="noopener">CS234</a></td>
+<td>作业见课程主页</td>
+<td>13–16 备选</td>
+</tr>
+<tr>
+<td>Berkeley <a href="https://rail.eecs.berkeley.edu/deeprlcourse" target="_blank" rel="noopener">CS285</a></td>
+<td><a href="https://rail.eecs.berkeley.edu/deeprlcourse/static/homeworks/hw2.pdf" target="_blank" rel="noopener">作业 2</a>（<a href="https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/main/hw2" target="_blank" rel="noopener">代码</a>，策略梯度）</td>
+<td>14</td>
+</tr>
+<tr>
+<td>CMU 11-711</td>
+<td><a href="https://cmu-l3.github.io/anlp-spring2026/assignments/assignment1" target="_blank" rel="noopener">作业 1：Build Your Own LLaMa</a></td>
+<td>3</td>
+</tr>
+<tr>
+<td>CMU 11-868</td>
+<td><a href="https://llmsystem.github.io/llmsystem2025springhw/" target="_blank" rel="noopener">LLM Systems 作业</a>（<a href="https://llmsystem.github.io/llmsystem2025spring/docs/Syllabus/" target="_blank" rel="noopener">大纲</a>）</td>
+<td>10 选做</td>
+</tr>
+<tr>
+<td>CMU 10-714</td>
+<td><a href="https://dlsyscourse.org/assignments/" target="_blank" rel="noopener">needle 作业</a>（<a href="https://dlsyscourse.org" target="_blank" rel="noopener">课程</a>）</td>
+<td>10 选做</td>
+</tr>
+<tr>
+<td>CMU 10-423</td>
+<td><a href="https://www.cs.cmu.edu/~mgormley/courses/10423/coursework.html" target="_blank" rel="noopener">生成式 AI 作业</a></td>
+<td>备选</td>
+</tr>
+<tr>
+<td>CMU 15-779</td>
+<td><a href="https://www.cs.cmu.edu/~zhihaoj2/15-779/" target="_blank" rel="noopener">课程主页</a></td>
+<td>11–12 备选</td>
+</tr>
+<tr>
+<td>MIT 6.5940</td>
+<td><a href="https://hanlab.mit.edu/courses/2024-fall-65940" target="_blank" rel="noopener">剪枝、量化等 lab</a>（<a href="https://github.com/mit-han-lab/llm-awq" target="_blank" rel="noopener">llm-awq</a>）</td>
+<td>12</td>
+</tr>
+<tr>
+<td>MIT 6.S184</td>
+<td><a href="https://diffusion.csail.mit.edu/2026/" target="_blank" rel="noopener">flow matching 与扩散的 3 个 lab</a></td>
+<td>2 选做</td>
+</tr>
+<tr>
+<td>UW CSE 599K</td>
+<td><a href="https://courses.cs.washington.edu/courses/cse599k/24au/assignments/assignment_1.pdf" target="_blank" rel="noopener">作业 1：KV cache</a></td>
+<td>11</td>
+</tr>
+<tr>
+<td>UIUC ECE 498JH</td>
+<td><a href="https://courses.grainger.illinois.edu/ECE498JH" target="_blank" rel="noopener">预训练、后训练 MP</a></td>
+<td>8、15 选做</td>
+</tr>
+<tr>
+<td>Princeton COS 484</td>
+<td><a href="https://princeton-nlp.github.io/cos484/assignments/a3_s26.pdf" target="_blank" rel="noopener">作业 3</a>（时间序列上的注意力）</td>
+<td>3 选做</td>
+</tr>
+</tbody>
+</table>
+<h2>代码实战：仓库与教程</h2>
+<ul>
+<li><strong>Karpathy：</strong> <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Zero to Hero</a>（<a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" rel="noopener">代码</a>）、<a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">micrograd</a>、<a href="https://github.com/karpathy/makemore" target="_blank" rel="noopener">makemore</a>、<a href="https://github.com/karpathy/minbpe" target="_blank" rel="noopener">minbpe</a>、<a href="https://github.com/karpathy/build-nanogpt" target="_blank" rel="noopener">build-nanogpt</a>、<a href="https://github.com/karpathy/llm.c" target="_blank" rel="noopener">llm.c</a>（<a href="https://github.com/karpathy/llm.c/discussions/481" target="_blank" rel="noopener">GPT-2 124M 复现记录</a>）、<a href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener">nanochat</a></li>
+<li><strong>Sasha Rush：</strong> <a href="https://github.com/srush/Tensor-Puzzles" target="_blank" rel="noopener">Tensor-Puzzles</a>、<a href="https://github.com/srush/GPU-Puzzles" target="_blank" rel="noopener">GPU-Puzzles</a>、<a href="https://github.com/srush/Triton-Puzzles" target="_blank" rel="noopener">Triton-Puzzles</a>、<a href="https://github.com/srush/LLM-Training-Puzzles" target="_blank" rel="noopener">LLM-Training-Puzzles</a>、<a href="https://nlp.seas.harvard.edu/annotated-transformer" target="_blank" rel="noopener">The Annotated Transformer</a></li>
+<li><strong>Raschka：</strong> <a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener">LLMs from Scratch</a>、<a href="https://sebastianraschka.com/from-scratch/" target="_blank" rel="noopener">从零系列总览</a>、<a href="https://github.com/rasbt/reasoning-from-scratch" target="_blank" rel="noopener">Reasoning from Scratch</a></li>
+<li><strong>Hugging Face：</strong> <a href="https://huggingface.co/learn/smol-course/" target="_blank" rel="noopener">smol-course</a>、<a href="https://huggingface.co/learn/deep-rl-course/unit8/introduction" target="_blank" rel="noopener">Deep RL Course</a>、<a href="https://github.com/huggingface/picotron" target="_blank" rel="noopener">picotron</a>、<a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook" target="_blank" rel="noopener">Ultra-Scale Playbook</a>、<a href="https://github.com/huggingface/datatrove" target="_blank" rel="noopener">datatrove</a>、<a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu" target="_blank" rel="noopener">FineWeb-Edu</a>、<a href="https://huggingface.co/docs/trl/main/en/dpo_trainer" target="_blank" rel="noopener">TRL DPOTrainer</a></li>
+<li><strong>训练与 RL：</strong> <a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener">modded-nanogpt</a>、<a href="https://github.com/microsoft/mup" target="_blank" rel="noopener">microsoft/mup</a>、<a href="https://github.com/vwxyzjn/cleanrl" target="_blank" rel="noopener">CleanRL</a>、<a href="https://github.com/Jiayi-Pan/TinyZero" target="_blank" rel="noopener">TinyZero</a></li>
+<li><strong>架构与系统：</strong> <a href="https://github.com/johnma2006/mamba-minimal" target="_blank" rel="noopener">mamba-minimal</a>、<a href="https://github.com/fla-org/flash-linear-attention" target="_blank" rel="noopener">flash-linear-attention</a>、<a href="https://triton-lang.org/main/getting-started/tutorials/" target="_blank" rel="noopener">Triton 教程</a>、<a href="https://github.com/GeeeekExplorer/nano-vllm" target="_blank" rel="noopener">nano-vllm</a></li>
+<li><strong>评估：</strong> <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">lm-evaluation-harness</a></li>
+</ul>
 <h2>费用</h2>
 <p>全部做完约 350 美元，省钱版约 100 美元（GPU 按 B200 每小时 6.25 美元计）。COS 511 和科学空间不花钱。</p>
+<p>代码实战另需约 150–250 美元（我的估计）：GPT-2 124M 复现，llm.c 在 8×A100 上的记录是约 20 美元；TinyZero 作者报告不到 30 美元；nanochat 在 8×H100 上约 100 美元。其余实验单卡就够。</p>
 
 </section>
-<section id="w0" class="week"><h2>第 0 周｜流模型与专家问题</h2><p class="meta">12/7–12/13 · 约 14 小时（主线 5、COS 511 5、科学空间 ★ 3、配置环境 1） · 科学空间 16 篇 <span class="wkprog" data-week="0"></span></p><blockquote>
+<section id="w0" class="week"><h2>第 0 周｜流模型与专家问题</h2><p class="meta">12/7–12/13 · 约 19 小时（主线 5、COS 511 5、科学空间 ★ 3、配置环境 1、代码实战 5） · 科学空间 16 篇 <span class="wkprog" data-week="0"></span></p><blockquote>
 <p><strong>引子：</strong> 两条线从同一个问题开始：怎样用几行公式算出复杂对象的&quot;分数&quot;。主线是第 7 讲的变量替换公式，COS 511 是第 1–2 讲的专家问题和 Hedge。两者在&quot;指数加权&quot;上第一次重合：softmax 就是 Hedge 的权重，第 15 周它会以 π⋆ ∝ π_ref·exp(r/β) 的样子再出现。</p>
 <p><strong>科学空间的作用：</strong></p>
 <ul>
@@ -411,6 +667,26 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </li>
 <li><strong>作业：</strong> 【原题】OCO 书 1.5 节习题。</li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 在二维 two-moons 数据上从零写一个 RealNVP（仿射耦合层，掩码交替），log-det 用主线推导 3 的 −Σ log σ。正确性检验：在 [−4, 4]² 上取 400×400 网格，Σ p(x)·Δx·Δy 应接近 1。</li>
+<li><strong>调参：</strong> 耦合层数 K ∈ {2, 4, 8} × 隐层宽度 {64, 256} × 学习率 {1e-4, 3e-4, 1e-3}，画测试 NLL。再把 log σ 的 tanh 截断去掉，看大学习率下是否出现 NaN。</li>
+<li><strong>COS 511 实验：</strong> N = 100、T = 10⁴ 的 Hedge，η ∈ {0.003, 0.01, 0.03, 0.061, 0.1, 0.3, 1, 3}，两种损失序列各重复 20–40 次（数字是我用代码跑出来的）：
+<ul>
+<li>全部专家都是 Bernoulli(½)：regret 都在 125–130 左右，与 η 无关。原因是权重只依赖过去，本轮的期望损失恒为 ½。</li>
+<li>专家 1 是 Bernoulli(0.45)，其余 Bernoulli(½)：η = 0.003 时约 480；最坏情况最优的 η* = √(8 ln N/T) = 0.061 时约 92；η 在 0.3–3 之间约 35–45。</li>
+<li>结论：理论 η* 是为最坏情况调的，遇到有信号的实例就偏保守。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter0_fundamentals/01_ray_tracing/" target="_blank" rel="noopener">0.1 Ray Tracing</a>（批量张量运算和 einops）、<a href="https://learn.arena.education/chapter0_fundamentals/04_backprop/" target="_blank" rel="noopener">0.4 Backprop</a>（自己写一个 autograd）。</li>
+<li><strong>选做：</strong>
+<ul>
+<li><a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">micrograd</a>，以及 <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Zero to Hero</a> 的 makemore 第 4 讲（手写反向传播）。</li>
+<li><a href="https://cs231n.github.io/assignments2026/assignment1/" target="_blank" rel="noopener">CS231n 作业 1</a>：kNN、softmax、两层网络，手推梯度并做梯度检验。</li>
+</ul>
+</li>
+<li><strong>交付：</strong> 一张 NLL 扫参表；一张 Hedge 的 regret–η 曲线，两种序列画在同一张图上。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <p class="order"><b>阅读顺序：</b>先读 NICE，再读 RealNVP，然后读光滑最大值和 logsumexp，最后读正态最大值。前两篇服务主线，后三篇服务 COS 511。</p>
@@ -436,7 +712,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>能讲清&quot;自回归高斯模型为什么是流&quot;，以及 ln N/η 这一项从哪来。</p>
 </section>
-<section id="w1" class="week"><h2>第 1 周｜RNN 的梯度与在线梯度下降</h2><p class="meta">12/14–12/20 · 约 17 小时（主线 7、COS 511 6、科学空间 ★ 2、支线 LOBSTER 2） · 科学空间 13 篇 <span class="wkprog" data-week="1"></span></p><blockquote>
+<section id="w1" class="week"><h2>第 1 周｜RNN 的梯度与在线梯度下降</h2><p class="meta">12/14–12/20 · 约 22 小时（主线 7、COS 511 6、科学空间 ★ 2、支线 LOBSTER 2、代码实战 5） · 科学空间 13 篇 <span class="wkprog" data-week="1"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是第 8 讲前半：因果卷积，以及 RNN 梯度按特征值的 T 次方缩放。COS 511 第 3 讲讲 OGD 的 √T regret。第 5 周会看到两者合成同一件事：delta rule 是一步 OGD，它的状态更新又是一个 RNN。</p>
 <p><strong>科学空间的作用：</strong></p>
 <ul>
@@ -478,6 +754,27 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 跟 <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Zero to Hero</a> 的 makemore 第 5 讲，写一个分层因果卷积（WaveNet 式）的字符模型（<a href="https://github.com/karpathy/makemore" target="_blank" rel="noopener">makemore</a>）。用主线&quot;动手&quot;里的梯度检验，确认感受野是 16。</li>
+<li><strong>调参一（对照推导 2–3）：</strong> 在 copy / adding 这类&quot;长延迟&quot;任务上比较普通 RNN 和 LSTM。
+<ul>
+<li>普通 RNN 的 W_hh 用正交初始化，再乘谱半径 ρ ∈ {0.9, 1.0, 1.1}。</li>
+<li>梯度裁剪阈值取 {0.1, 1, 10, 不裁}。</li>
+<li>LSTM 的遗忘门偏置取 {0, 1, 3}。</li>
+<li>记录每组能学会的最大延迟。按推导 2，ρ = 0.9 时 50 步后梯度只剩 0.005，ρ = 1.1 时放大到 117；裁剪只对后者有用。</li>
+</ul>
+</li>
+<li><strong>调参二：</strong> WaveNet 的膨胀率用 {1, 2, 4, 8} 和 {1, 1, 1, 1} 两种方案，参数量相同，比较验证损失。</li>
+<li><strong>COS 511 实验：</strong> 第 3 讲推导 4 的 OGD，步长改成 ηₜ = c·D/(G√t)，c ∈ {0.1, 0.3, 0.71, 1, 3, 10}。
+<ul>
+<li>界变成 (1/c + 2c)·√T，在 c = 1/√2 时最小，为 2.83√T。</li>
+<li>随机 ±1 梯度下，各个 c 的 regret/√T 均值都约 0.80，与 c 无关：因为 E[gₜxₜ] = 0，regret ≈ E|Σgₜ| ≈ √(2T/π)，而 √(2/π) = 0.798。这和第 0 周 Hedge 的 iid 情形是同一个道理。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter0_fundamentals/02_cnns/" target="_blank" rel="noopener">0.2 CNNs &amp; ResNets</a>（因果卷积的前置）、<a href="https://learn.arena.education/chapter0_fundamentals/51_vaes/" target="_blank" rel="noopener">0.5.1 VAEs</a>（配科学空间 <a href="https://kexue.fm/archives/5383" target="_blank" rel="noopener">5383</a> 的重参数技巧）。</li>
+<li><strong>交付：</strong> &quot;能学会的最大延迟&quot;随 ρ、裁剪阈值、遗忘门偏置变化的表。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <p class="order"><b>阅读顺序：</b>先读 <a href="https://kexue.fm/archives/7888" title="《也来谈谈RNN的梯度消失/爆炸问题》">7888</a>，配主线推导 4；再读 <a href="https://kexue.fm/archives/9902" title="《让炼丹更科学一些（一）：SGD的平均损失收敛》">9902</a>，配 COS 511 推导 2、3；LRU 那篇放到最后。</p>
@@ -500,7 +797,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>说清梯度消失和 √T 分别由什么决定；能指出 9902 和 OCO 书 3.1 节证的是同一个定理。</p>
 </section>
-<section id="w2" class="week"><h2>第 2 周｜LSTM、word2vec 与离线凸优化</h2><p class="meta">12/21–12/27（圣诞周） · 约 16 小时（主线 7、COS 511 5、科学空间 ★ 3、beam search 代码 1） · 科学空间 36 篇 <span class="wkprog" data-week="2"></span></p><blockquote>
+<section id="w2" class="week"><h2>第 2 周｜LSTM、word2vec 与离线凸优化</h2><p class="meta">12/21–12/27（圣诞周） · 约 22 小时（主线 7、COS 511 5、科学空间 ★ 3、beam search 代码 1、代码实战 6） · 科学空间 36 篇 <span class="wkprog" data-week="2"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是第 8 讲后半：LSTM、word2vec、beam search。COS 511 第 4 讲讲离线凸优化，吴翼作业 1 也在这周做，用的是同一套工具。</p>
 <p><strong>科学空间这周最密，五篇 ★ 正好覆盖第 8 讲后半：</strong></p>
 <ul>
@@ -546,6 +843,32 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 <li><strong>作业：</strong> 【原题】吴翼<a href="https://openpsi-project.github.io/DeepLearning2025/static_files/homework/Homework_1__2025.pdf" target="_blank" rel="noopener">作业 1</a>：下降引理、梯度下降收敛、动量反例、牛顿法二次收敛。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> <a href="https://web.stanford.edu/class/cs224n/assignments_w26/a2.pdf" target="_blank" rel="noopener">CS224N 作业 2</a> 的 word2vec 部分：手推并实现 SGNS 的梯度，对应主线推导 2。</li>
+<li><strong>调参（验证主线推导 6）：</strong> 在一个小语料上训练 SGNS，负样本数 k ∈ {1, 5, 15}，维度取足够大（≥ 300），训练到收敛。
+<ul>
+<li>对高频词对画 u·v 对 PMI 的散点图。预期斜率接近 1，截距是 −ln k；k 从 1 换到 5，整体下移 ln 5 = 1.61。</li>
+<li>把维度降到 {25, 50}，偏离会变大：低秩约束下，不能让每一对词都取到各自的最优点。</li>
+</ul>
+</li>
+<li><strong>COS 511 实验（第 4 讲推导 2 的二次函数）：</strong> ½(x₁² + 100x₂²)，从 (1, 1) 出发，把 f 降到初值的 10⁻⁶。我用代码跑出的步数：
+<ul>
+<li>GD（η = 1/β）：458 步。比推导 2 的上界 1382 少，因为 η = 1/β 一步就把 x₂ 方向清零，x₁ 方向的 f 每步按 (1 − 1/κ)² 收缩。</li>
+<li>heavy-ball 取理论最优 η = 4/(√L + √μ)² = 0.0331、β = ((√κ − 1)/(√κ + 1))² = 0.669：58 步。</li>
+<li>Nesterov（η = 1/L，动量 (√κ − 1)/(√κ + 1) = 0.818）：63 步。</li>
+<li>再把 η、β 在最优值附近各偏 ±30%，看步数对哪个更敏感。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter0_fundamentals/03_optimization/" target="_blank" rel="noopener">0.3 Optimization</a>：手写 SGD、动量、Adam，用 W&amp;B 做超参扫描。</li>
+<li><strong>选做（圣诞周时间多时）：</strong>
+<ul>
+<li><a href="https://openpsi-project.github.io/DeepLearning2025/static_files/courseproject/CodingProject4_2024.zip" target="_blank" rel="noopener">编程项目 4</a> 的 LSTM 部分；CS224N 作业 2 的后半，依存句法分析。</li>
+<li>MIT <a href="https://diffusion.csail.mit.edu/2026/" target="_blank" rel="noopener">6.S184</a> 的三个 lab。flow matching 训练的是连续时间的流，不需要第 0 周那样算 log-det，正好和第 0 周对照。</li>
+</ul>
+</li>
+<li><strong>交付：</strong> u·v 对 PMI 的散点图（三个 k 叠在一起）；三种优化器的步数表。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -615,7 +938,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>beam search 能跑；能从 SGNS 的目标函数推出 PMI − ln k；能解释条件数为 100 的二次函数为什么要大约 1400 步。</p>
 </section>
-<section id="w3" class="week"><h2>第 3 周｜注意力、位置编码与强凸 OCO</h2><p class="meta">12/28–1/3 · 约 17 小时（主线 7、COS 511 6、科学空间 ★ 4） · 科学空间 22 篇 <span class="wkprog" data-week="3"></span></p><blockquote>
+<section id="w3" class="week"><h2>第 3 周｜注意力、位置编码与强凸 OCO</h2><p class="meta">12/28–1/3 · 约 22 小时（主线 7、COS 511 6、科学空间 ★ 4、代码实战 5） · 科学空间 22 篇 <span class="wkprog" data-week="3"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是第 9 讲前半：√d 缩放、位置编码、完整推出 RoPE。COS 511 第 5 讲讲强凸带来的对数 regret，两边的共同点是&quot;曲率决定速度&quot;。</p>
 <p><strong>科学空间这周是主力：</strong></p>
 <ul>
@@ -659,6 +982,25 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 <li><strong>作业：</strong> 【原题】2019 年<a href="https://drive.google.com/open?id=1ofqeXmLS-Q0cB78Z5A2eKTYnKxnkHjE-" target="_blank" rel="noopener">作业 1</a>。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> <a href="https://cmu-l3.github.io/anlp-spring2026/assignments/assignment1" target="_blank" rel="noopener">CMU 11-711 作业 1：Build Your Own LLaMa</a>，实现 RoPE、注意力和 Llama 块，再用它做分类和生成。RoPE 写完先做单元检验：随机取 q、k，验证 ⟨R_m q, R_n k⟩ 只依赖 n − m（推导 3）。</li>
+<li><strong>调参一（验证推导 1）：</strong> 初始化时 n = 128 个 key，q、k ~ N(0, I)。我用代码跑出的结果：
+<ul>
+<li>不缩放：d = 16、64、256 时，最大注意力权重平均为 0.53、0.77、0.89，熵为 1.63、0.67、0.29。</li>
+<li>除以 √d：最大权重都约 0.07，熵约 4.37，与 d 无关（上限是 ln 128 = 4.85）。</li>
+</ul>
+</li>
+<li><strong>调参二：</strong> 在 <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">Karpathy 的 GPT</a> 上训练，d_head ∈ {16, 64, 256} × {缩放, 不缩放} × 学习率 {3e-4, 1e-3, 3e-3}，标出不缩放时哪些组合不收敛。</li>
+<li><strong>大作业（新增）：</strong> <a href="https://web.stanford.edu/class/cs224n/assignments_w26/a3.pdf" target="_blank" rel="noopener">CS224N 作业 3</a>：自注意力的数学题，加一个 Transformer 的代码实现和训练。</li>
+<li><strong>选做：</strong>
+<ul>
+<li><a href="https://nlp.seas.harvard.edu/annotated-transformer" target="_blank" rel="noopener">The Annotated Transformer</a>。</li>
+<li><a href="https://princeton-nlp.github.io/cos484/assignments/a3_s26.pdf" target="_blank" rel="noopener">Princeton COS 484 作业 3</a> 第 2 题：时间序列上的掩码自注意力，和订单流支线直接相关。</li>
+</ul>
+</li>
+<li><strong>交付：</strong> 注意力熵对 d 的曲线（缩放、不缩放两条）；扫参的发散区域图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -705,7 +1047,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>能写出注意力里每个张量的形状；能说清 1/√d 和 log n 两种缩放各自针对什么问题；能说清强凸为什么能把 regret 从 √T 降到 log T。</p>
 </section>
-<section id="w4" class="week"><h2>第 4 周｜Transformer、KV cache 与万能组合</h2><p class="meta">1/4–1/10 · 约 17 小时（主线 8、COS 511 5、科学空间 ★ 3、支线 1） · 科学空间 21 篇 <span class="wkprog" data-week="4"></span></p><blockquote>
+<section id="w4" class="week"><h2>第 4 周｜Transformer、KV cache 与万能组合</h2><p class="meta">1/4–1/10 · 约 22 小时（主线 8、COS 511 5、科学空间 ★ 3、支线 1、代码实战 5） · 科学空间 21 篇 <span class="wkprog" data-week="4"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是第 9 讲后半和作业 7，第一次算 KV cache 的账。COS 511 讲万能组合和 ONS。两边都是在约束下求最省：KV cache 受显存约束，组合受资金约束。</p>
 <p><strong>科学空间补三块：</strong></p>
 <ul>
@@ -755,6 +1097,25 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 给第 3 周的模型加两个开关：Pre-LN / Post-LN，MHA / MQA / GQA。</li>
+<li><strong>调参一（验证推导 2）：</strong> 6 层模型，{Pre-LN, Post-LN} × warmup 步数 {0, 200, 2000} × 峰值学习率 {3e-4, 1e-3, 3e-3}。
+<ul>
+<li><a href="https://arxiv.org/abs/2002.04745" target="_blank" rel="noopener">Xiong 等人</a>的结论是 Post-LN 在输出层附近梯度大，必须靠 warmup。预期 Post-LN 在&quot;无 warmup + 大学习率&quot;时发散，Pre-LN 都能训。</li>
+<li>两者都收敛时，比较谁的最终损失更低，对照科学空间 <a href="https://kexue.fm/archives/9009" target="_blank" rel="noopener">9009</a> 关于&quot;有效深度打折&quot;的说法。</li>
+</ul>
+</li>
+<li><strong>调参二（验证推导 5）：</strong> d_model = 384 固定，头数 h ∈ {1, 6, 24, 96}，即 d_head = 384、64、16、4，比较验证损失。d_head = 4 时，用 torch.linalg.matrix_rank 实测每个头的 512×512 logit 矩阵，秩应不超过 4。</li>
+<li><strong>COS 511 实验（万能组合 / ONS）：</strong> 两个资产，一个是现金，另一个每期交替 ×2、×½。
+<ul>
+<li>单持任一资产都不增长；固定再平衡比例 b 时，每两期增长 (1 + b)(1 − b/2)，b = ½ 时最大，为 1.125 倍。</li>
+<li>实现 ONS（OCO 书 4.4 节），跑 T = 1000 期。它与最优固定比例的 log 财富之差应只按 log T 增长。</li>
+</ul>
+</li>
+<li><strong>选做：</strong> <a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener">Raschka《LLMs from Scratch》</a> 第 4 章及 <a href="https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/03_kv-cache" target="_blank" rel="noopener">KV cache 附录</a>（第 8 周自己实现 KV cache 时对照）。</li>
+<li><strong>交付：</strong> Pre/Post-LN 的&quot;能否收敛&quot;网格图；ONS 与最优固定比例的财富曲线。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <p class="order"><b>阅读顺序：</b>先读 <a href="https://kexue.fm/archives/7325" title="《突破瓶颈，打造更强大的Transformer》">7325</a> 和 <a href="https://kexue.fm/archives/10091" title="《缓存与效果的极限拉扯：从MHA、MQA、GQA到MLA》">10091</a>（配推导 3、5），再读 <a href="https://kexue.fm/archives/9009" title="《为什么Pre Norm的效果不如Post Norm？》">9009</a> 和 <a href="https://kexue.fm/archives/8620" title="《浅谈Transformer的初始化、参数化与标准化》">8620</a>（配推导 2）。</p>
@@ -797,7 +1158,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>当场算出 KV cache 的大小；能讲清&quot;头数增加，参数不变，表达能力却下降&quot;；能讲清&quot;等比例调仓&quot;为什么能从一只不涨的股票里赚到钱。</p>
 </section>
-<section id="w5" class="week"><h2>第 5 周｜新架构与统计学习</h2><p class="meta">1/11–1/17 · 约 19 小时（主线 9、COS 511 5、科学空间 ★ 5） · 科学空间 31 篇 <span class="wkprog" data-week="5"></span></p><blockquote>
+<section id="w5" class="week"><h2>第 5 周｜新架构与统计学习</h2><p class="meta">1/11–1/17 · 约 23 小时（主线 9、COS 511 5、科学空间 ★ 5、代码实战 4） · 科学空间 31 篇 <span class="wkprog" data-week="5"></span></p><blockquote>
 <p><strong>引子：</strong> 主线全部是新增内容。线性注意力是一个 RNN，delta rule 是一步 OGD，所以第 1 周的特征值分析和 COS 511 的 OGD 在这里合成&quot;序列内部的在线学习&quot;。COS 511 第 7 讲转到统计学习理论。</p>
 <p><strong>线性注意力和 DeltaNet 是苏剑林近两年写得最多的方向，本周 ★ 是一条完整的链：</strong></p>
 <ul>
@@ -850,6 +1211,24 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 <li>第 20 周的 <a href="https://kexue.fm/archives/7805" target="_blank" rel="noopener">7805</a> 讨论验证集与测试集分布不一致，正是 PAC 理论里&quot;独立同分布&quot;假设被打破时的情形，届时回头看。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 先读 <a href="https://github.com/johnma2006/mamba-minimal" target="_blank" rel="noopener">mamba-minimal</a>（单文件 Mamba，前向和反向的数值都与官方实现一致）和 <a href="https://sebastianraschka.com/llms-from-scratch/ch04/08_deltanet/" target="_blank" rel="noopener">Raschka 的 Gated DeltaNet 附录</a>。然后在主线&quot;动手&quot;的线性注意力 / delta rule 代码上做一个关联回忆任务：先给若干 key–value 对，隔 Δ 个 token 后用 key 去查 value。</li>
+<li><strong>调参一（验证推导 2）：</strong> 衰减 α ∈ {0.9, 0.99, 0.999}，有效记忆长度 1/(1 − α) 分别为 10、100、1000 步。预期 Δ 明显超过这个数以后，回忆准确率掉下来。</li>
+<li><strong>调参二（验证推导 4）：</strong> delta rule 的 β ∈ {0.5, 1, 1.5, 2.5} × key {做 L2 归一化, 不做}。
+<ul>
+<li>理论上稳定的条件是 β‖k‖² ∈ [0, 2]。</li>
+<li>所以归一化之后 β = 2.5 也会发散（特征值 1 − 2.5 = −1.5）；不归一化时 ‖k‖ 偏大，β = 0.5 也可能发散。</li>
+</ul>
+</li>
+<li><strong>选做：</strong>
+<ul>
+<li><a href="https://github.com/fla-org/flash-linear-attention" target="_blank" rel="noopener">flash-linear-attention</a>：GLA、DeltaNet、Gated DeltaNet 的 Triton 实现。第 10 周学完 Triton 再回来读它的 kernel。</li>
+<li>CS231n <a href="https://cs231n.github.io/assignments2025/assignment3/" target="_blank" rel="noopener">作业 3</a>（2025 版）的 DDPM 一题：连续扩散；LLaDA 可以看成它的离散掩码版本。</li>
+</ul>
+</li>
+<li><strong>交付：</strong> 回忆准确率对 (α, Δ) 的热力图；β × 归一化的稳定性表。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -909,7 +1288,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>能从特征值出发解释 L2 归一化；能说清 TTT 和 OGD 是什么关系；能当场算出有限假设类需要的样本量。</p>
 </section>
-<section id="w6" class="week"><h2>第 6 周｜预训练、tokenizer 与 online-to-batch</h2><p class="meta">1/18–1/24 · 约 17 小时（主线 8、COS 511 5、科学空间 ★ 4） · 科学空间 43 篇 <span class="wkprog" data-week="6"></span></p><blockquote>
+<section id="w6" class="week"><h2>第 6 周｜预训练、tokenizer 与 online-to-batch</h2><p class="meta">1/18–1/24 · 约 22 小时（主线 8、COS 511 5、科学空间 ★ 4、代码实战 5） · 科学空间 43 篇 <span class="wkprog" data-week="6"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是第 10 讲前半（BERT、T5、GPT、ICL），再从零写 BPE。COS 511 第 8 讲讲 online-to-batch。</p>
 <p><strong>科学空间补三块：</strong></p>
 <ul>
@@ -944,6 +1323,26 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 <li><strong>作业：</strong> 【原题】2019 年<a href="https://drive.google.com/file/d/1nyL5op0WrtET0KPrlDmZr2OMWJs1AbZ4/view" target="_blank" rel="noopener">作业 2</a>。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 主线已经做了 BPE（CS336 作业 1 第 2 节）。对照 <a href="https://github.com/karpathy/minbpe" target="_blank" rel="noopener">minbpe</a> 的 exercise.md，把你的实现补到能复现 GPT-4 的切分规则：regex 预切分加特殊 token。</li>
+<li><strong>调参（词表大小）：</strong> V ∈ {512, 2k, 8k, 32k}：
+<ul>
+<li>在 TinyStories、一段代码、一段中文上分别算压缩率（字节 / token）。</li>
+<li>用同一个小模型、同样多的训练字节各训一次，<strong>用 bits-per-byte 比较</strong>，不要直接比每个 token 的损失。V 越大，每个 token 装的字节越多，每 token 的损失天然就越大。</li>
+<li>记下嵌入矩阵占总参数的比例 V·d/N 怎样随 V 变化（配读 ★ <a href="https://kexue.fm/archives/9698" target="_blank" rel="noopener">9698</a>，输入输出共享权重）。</li>
+</ul>
+</li>
+<li><strong>COS 511 实验（online-to-batch）：</strong> 单遍流式训练时，同时记录&quot;最后一步的权重&quot;和&quot;权重的滑动平均&quot;（EMA 衰减取 {0.99, 0.999}）在验证集上的损失。
+<ul>
+<li>online-to-batch 定理保证的是平均迭代：期望超额风险 ≤ regret/T。</li>
+<li>对照 ★ <a href="https://kexue.fm/archives/11480" target="_blank" rel="noopener">11480</a>（最后一步迭代的收敛）和 ★ <a href="https://kexue.fm/archives/11804" target="_blank" rel="noopener">11804</a>（学习率调度等价于权重平均）。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/12_function_vectors/" target="_blank" rel="noopener">1.3.2 Function Vectors</a>：in-context learning 在激活里怎样表示成一个向量。</li>
+<li><strong>训练准备：</strong> 按 <a href="https://github.com/karpathy/build-nanogpt" target="_blank" rel="noopener">build-nanogpt</a> 的脚本下载并分词 <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu" target="_blank" rel="noopener">FineWeb-Edu</a> 的 10B token 样本，给第 8 周复现 GPT-2 用。</li>
+<li><strong>交付：</strong> 压缩率表；bits-per-byte 对 V 的曲线。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1022,7 +1421,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>BPE 测试通过；能说清&quot;平均迭代有保证，最后一步要额外论证&quot;。</p>
 </section>
-<section id="w7" class="week"><h2>第 7 周｜scaling law、MoE 与正则化</h2><p class="meta">1/25–1/31 · 约 19 小时（主线 9、COS 511 6、科学空间 ★ 4） · 科学空间 26 篇 <span class="wkprog" data-week="7"></span></p><blockquote>
+<section id="w7" class="week"><h2>第 7 周｜scaling law、MoE 与正则化</h2><p class="meta">1/25–1/31 · 约 24 小时（主线 9、COS 511 6、科学空间 ★ 4、代码实战 5） · 科学空间 26 篇 <span class="wkprog" data-week="7"></span></p><blockquote>
 <p><strong>引子：</strong> 主线讲 Chinchilla 公式、MoE 和 AdamW，COS 511 讲 FTRL、镜像下降、AdaGrad。这一周科学空间和 COS 511 的重合度最高：</p>
 <ul>
 <li>Muon 是谱范数下的最速下降，signSGD/Lion 是 ℓ∞ 范数下的最速下降，普通梯度下降是 ℓ₂ 范数下的最速下降。最速下降的&quot;价值&quot;总是对偶范数（推导 5），COS 511 里镜像下降的 regret 界也是用对偶范数来度量梯度。</li>
@@ -1069,6 +1468,27 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li>【自出】Adam 的 vₜ 是带指数遗忘的 AdaGrad 分母；在稀疏坐标上比较两者的有效步长。</li>
 </ol>
 </li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 一个 top-k MoE 前馈层（8 个专家选 2 个），两种负载均衡都实现：
+<ul>
+<li>辅助损失（推导 3）。</li>
+<li>无辅助损失的专家偏置（推导 4）：每步把过载专家的偏置减 u、欠载的加 u。偏置只影响&quot;选谁&quot;，不进入加权求和。</li>
+<li>可对照 <a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener">Raschka 书</a>附录里 Qwen3 MoE 的从零实现。</li>
+</ul>
+</li>
+<li><strong>调参一：</strong> 辅助损失系数 α ∈ {0, 10⁻³, 10⁻², 10⁻¹}，对比偏置更新速率 u ∈ {10⁻⁴, 10⁻³, 10⁻²}。
+<ul>
+<li>记录 MaxVio =（最大负载 − 平均负载）/ 平均负载，以及验证损失。</li>
+<li><a href="https://arxiv.org/abs/2408.15664" target="_blank" rel="noopener">论文</a>的结论：辅助损失要靠大 α 才能压低 MaxVio，代价是损失变差；偏置法能两者兼顾。再看 u 太小、太大时负载各是什么样子。</li>
+</ul>
+</li>
+<li><strong>COS 511 联系：</strong> 偏置更新就是对&quot;各专家负载相等&quot;这组约束做一步对偶（次）梯度上升，u 就是对偶步长。见 <a href="https://arxiv.org/abs/2512.03915" target="_blank" rel="noopener">Han &amp; Zhong</a> 的原始-对偶分析。</li>
+<li><strong>调参二（正则化）：</strong> AdamW 的权重衰减 λ ∈ {0, 0.01, 0.1, 0.3}，学习率固定，记录验证损失和权重 RMS 的稳态值，对照 ★ <a href="https://kexue.fm/archives/11267" target="_blank" rel="noopener">11267</a> 对 Adam 每步更新量的估算。</li>
+<li><strong>COS 511 实验（AdaGrad）：</strong> 在稀疏特征的在线逻辑回归上，比较对角 AdaGrad 和固定步长 OGD 的 regret（OCO 书 5.6 节，配 ★ <a href="https://kexue.fm/archives/11882" target="_blank" rel="noopener">11882</a>）。</li>
+<li><strong>选做：</strong> <a href="https://cs231n.github.io/assignments2026/assignment2/" target="_blank" rel="noopener">CS231n 作业 2</a> 的 BatchNorm 和 Dropout 两题；dropout p ∈ {0, 0.25, 0.5}，看训练和验证的差距。</li>
+<li><strong>交付：</strong> 两种负载均衡方案在&quot;MaxVio–验证损失&quot;平面上的散点图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1123,7 +1543,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>pytest 全部通过；能用&quot;对偶范数&quot;一个概念同时解释 Muon、Lion 和镜像下降；能从 RFTL 推出 Hedge。</p>
 </section>
-<section id="w8" class="week"><h2>第 8 周｜训练、KV cache 实现与博弈</h2><p class="meta">2/1–2/7 · 约 18 小时（主线 10、COS 511 5、科学空间 ★ 3） · 科学空间 31 篇 <span class="wkprog" data-week="8"></span></p><blockquote>
+<section id="w8" class="week"><h2>第 8 周｜训练、KV cache 实现与博弈</h2><p class="meta">2/1–2/7 · 约 24 小时（主线 10、COS 511 5、科学空间 ★ 3、代码实战 6） · 科学空间 31 篇 <span class="wkprog" data-week="8"></span></p><blockquote>
 <p><strong>引子：</strong> 主线动手：训练、消融、实现 KV cache 和 GQA。COS 511 第 10 讲：两个无悔玩家的平均策略收敛到均衡。</p>
 <p><strong>科学空间配实战：</strong></p>
 <ul>
@@ -1170,6 +1590,32 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </li>
 </ol>
 </li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>调参一：</strong> <a href="https://github.com/stanford-cs336/assignment1-basics" target="_blank" rel="noopener">CS336 作业 1</a> 自带的 learning_rate 和 batch_size_experiment 两题。
+<ul>
+<li>学习率按 3 倍间隔，从很小一直扫到发散，检验&quot;最优学习率就在发散边缘附近&quot;这句经验之谈。</li>
+<li>批大小从 1 扫到显存上限，每个批大小重新调学习率，和第 9 周推导 3 的 η*(B) 对照。</li>
+</ul>
+</li>
+<li><strong>训练里程碑 1（选做，但推荐）：</strong> 复现 GPT-2 124M。
+<ul>
+<li>两条路：<a href="https://github.com/karpathy/build-nanogpt" target="_blank" rel="noopener">build-nanogpt</a>（PyTorch，配 Karpathy 的 4 小时视频），或 <a href="https://github.com/karpathy/llm.c" target="_blank" rel="noopener">llm.c</a>（C/CUDA）。<a href="https://github.com/karpathy/llm.c/discussions/481" target="_blank" rel="noopener">llm.c 讨论 #481</a> 记录了在 8×A100 上约 90 分钟、约 20 美元跑完的过程。</li>
+<li>在第 6 周准备好的 FineWeb-Edu 上训练，用 HellaSwag 评估。</li>
+<li>之后读 <a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener">modded-nanogpt</a> 的速通记录，看 Muon 等每项改动各省了多少时间。</li>
+</ul>
+</li>
+<li><strong>COS 511 实验（博弈）：</strong> f(x, y) = xy，x 下降、y 上升，η = 0.1，从 (1, 1) 出发。我用代码跑出的结果：
+<ul>
+<li>无约束、同时更新：每步半径乘 √(1 + η²)，100 步后是 1.645 倍。平均迭代也不收敛。原因是梯度无界，无悔定理的前提（有界域）不成立。</li>
+<li>投影到 [−1, 1]² 再同时更新：最后一步一直贴着边界（范数约 1.02），平均迭代却收敛到 0，1000 步后 0.016，10⁴ 步后 0.0018。这正是第 10 讲说的&quot;收敛的是平均，不是最后一步&quot;。</li>
+<li>乐观梯度（OGDA，无约束）：最后一步本身收敛，1000 步后半径 0.0089。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/21_ioi/" target="_blank" rel="noopener">1.4.1 Indirect Object Identification</a>，接着 1.2 做电路分析；<a href="https://learn.arena.education/chapter0_fundamentals/52_gans/" target="_blank" rel="noopener">0.5.2 GANs</a>，GAN 就是一个两人博弈，扫判别器与生成器的学习率比 {1, 2, 4}，观察振荡和模式坍塌。</li>
+<li><strong>选做：</strong> <a href="https://courses.grainger.illinois.edu/ECE498JH" target="_blank" rel="noopener">UIUC ECE 498JH</a> 的预训练 MP。</li>
+<li><strong>交付：</strong> 学习率–损失曲线（标出发散点）；GPT-2 124M 的 HellaSwag 曲线（如果做了）；三种博弈动力学的轨迹图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1236,7 +1682,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>讲清 induction head 的机制；能说清梯度下降-上升为什么发散，而平均策略照样收敛；能用 regret 证明极小极大定理。</p>
 </section>
-<section id="w9" class="week"><h2>第 9 周｜自己做 scaling law 与 bandit</h2><p class="meta">2/8–2/14 · 约 18 小时（主线 9、COS 511 5、科学空间 ★ 4） · 科学空间 21 篇 <span class="wkprog" data-week="9"></span></p><blockquote>
+<section id="w9" class="week"><h2>第 9 周｜自己做 scaling law 与 bandit</h2><p class="meta">2/8–2/14 · 约 23 小时（主线 9、COS 511 5、科学空间 ★ 4、代码实战 5） · 科学空间 21 篇 <span class="wkprog" data-week="9"></span></p><blockquote>
 <p><strong>引子：</strong> 主线自建一次 IsoFLOP 实验。COS 511 第 11 讲进入 bandit。</p>
 <p><strong>科学空间这周有三处关键帮助：</strong></p>
 <ul>
@@ -1276,6 +1722,20 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 <li><strong>作业：</strong> 【原题】2019 年<a href="https://drive.google.com/file/d/1Sfa-REyAWfslK_8AtEJjzfeL5AW0JL9J/view" target="_blank" rel="noopener">作业 3</a>。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 在自建 scaling law 之前，先做 μP 的 coordinate check（<a href="https://github.com/microsoft/mup" target="_blank" rel="noopener">microsoft/mup</a>）：宽度取 {128, 256, 512, 1024}，训练前几步各层激活的 RMS 在 μP 下应不随宽度变化，在标准参数化下会随宽度增大。</li>
+<li><strong>调参一（验证推导 4）：</strong> 在标准参数化和 μP 下各扫&quot;学习率 × 宽度&quot;，画损失对 log 学习率的曲线族。预期：标准参数化下最优学习率随宽度左移，μP 下基本不动（<a href="https://arxiv.org/abs/2203.03466" target="_blank" rel="noopener">Tensor Programs V</a> 图 1）。</li>
+<li><strong>COS 511 实验（把调参当 bandit）：</strong> 实现 successive halving，即 <a href="https://arxiv.org/abs/1603.06560" target="_blank" rel="noopener">Hyperband</a> 的内层。
+<ul>
+<li>27 个学习率配置，每轮淘汰 2/3，留下的预算 ×3。</li>
+<li>总预算 108 个单位；全部训满要 729 个单位，省 6.75 倍。</li>
+<li>检验它选出的配置和全网格选出的是否一致。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/32_grokking/" target="_blank" rel="noopener">1.5.2 Grokking</a>：权重衰减 λ ∈ {0, 0.3, 1} × 训练集比例 {0.3, 0.5, 0.7}，记录测试准确率突然跃升的步数；看 λ = 0 时还会不会 grok。</li>
+<li><strong>交付：</strong> μP 与标准参数化的学习率迁移图；successive halving 和全网格的对比表。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1320,7 +1780,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>说清 IsoFLOP 实验里为什么必须用 MuP 或逐个调学习率；能说清外推 100 倍算力时误差会被放大多少；能推出 baseline 降方差的那个数。</p>
 </section>
-<section id="w10" class="week"><h2>第 10 周｜GPU 与 FlashAttention</h2><p class="meta">2/15–2/21 · 约 16 小时（主线 10、COS 511 4、科学空间 ★ 2） · 科学空间 10 篇 <span class="wkprog" data-week="10"></span></p><blockquote>
+<section id="w10" class="week"><h2>第 10 周｜GPU 与 FlashAttention</h2><p class="meta">2/15–2/21 · 约 21 小时（主线 10、COS 511 4、科学空间 ★ 2、代码实战 5） · 科学空间 10 篇 <span class="wkprog" data-week="10"></span></p><blockquote>
 <p><strong>引子：</strong> 系统部分开始：roofline 和 FlashAttention。COS 511 第 12 讲继续讲 bandit 凸优化，可以放轻。</p>
 <p>科学空间在系统方面文章不多，但有两篇正好对口：</p>
 <ul>
@@ -1360,6 +1820,21 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <ul>
 <li><strong>材料：</strong> 2024 年 scribe <a href="https://drive.google.com/file/d/1m02sWWk8WR3xlCPqUWRlbe-0ZmkaMbsr/view" target="_blank" rel="noopener">第 12 讲</a>；选读 <a href="https://arxiv.org/abs/2402.06535" target="_blank" rel="noopener">Lattimore</a> 第 1–2 章</li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>热身（新增）：</strong> <a href="https://github.com/srush/GPU-Puzzles" target="_blank" rel="noopener">GPU-Puzzles</a>（用 Numba 写 CUDA kernel，从 map 一路到 matmul），然后 <a href="https://github.com/srush/Triton-Puzzles" target="_blank" rel="noopener">Triton-Puzzles</a>。</li>
+<li><strong>实现：</strong> <a href="https://triton-lang.org/main/getting-started/tutorials/" target="_blank" rel="noopener">Triton 官方教程</a>的 fused softmax、matrix multiplication、fused attention 三篇。逐行读完，再自己重写 matmul。</li>
+<li><strong>调参一（roofline）：</strong> matmul 取 M = N = K = 4096、bf16，扫 BLOCK_M/N/K ∈ {32, 64, 128} × num_warps {4, 8} × num_stages {2, 3, 4}，画 TFLOP/s。
+<ul>
+<li>算术强度 = 2MNK / [2(MK + KN + MN)] = 4096/3 ≈ 1365 FLOP/字节，远高于 GPU 峰值算力与带宽之比，所以应该是算力瓶颈。</li>
+<li>softmax 每个元素只有几次运算，是带宽瓶颈。两者在 roofline 图上各标一个点。</li>
+</ul>
+</li>
+<li><strong>调参二：</strong> 作业 2 里你写的 FlashAttention 前向，tile 大小 {16, 32, 64, 128}，测吞吐，并记下哪些 tile 大小因共享内存不够而编译失败。</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/31_brackets/" target="_blank" rel="noopener">1.5.1 Balanced Bracket Classifier</a>。本周推导较重，选这节相对轻的解释性练习。</li>
+<li><strong>选做：</strong> <a href="https://llmsystem.github.io/llmsystem2025springhw/" target="_blank" rel="noopener">CMU 11-868 LLM Systems</a> 的 CUDA 作业；<a href="https://dlsyscourse.org/assignments/" target="_blank" rel="noopener">CMU 10-714</a> 的 needle（自己写一个带 GPU 后端的深度学习框架）。</li>
+<li><strong>交付：</strong> matmul 配置–TFLOP/s 表；roofline 图。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <ul class="artlist">
@@ -1383,7 +1858,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>用 roofline 解释 FlashAttention 为什么多算反而更快；说出 n &gt; 6d 和 bf16 累加卡在 256 是怎么来的。</p>
 </section>
-<section id="w11" class="week"><h2>第 11 周｜KV cache 与推理服务</h2><p class="meta">2/22–2/28 · 约 18 小时（主线 11、COS 511 3、科学空间 ★ 4） · 科学空间 24 篇 <span class="wkprog" data-week="11"></span></p><blockquote>
+<section id="w11" class="week"><h2>第 11 周｜KV cache 与推理服务</h2><p class="meta">2/22–2/28 · 约 23 小时（主线 11、COS 511 3、科学空间 ★ 4、代码实战 5） · 科学空间 24 篇 <span class="wkprog" data-week="11"></span></p><blockquote>
 <p><strong>引子：</strong> 系统部分的重心：PagedAttention、前缀缓存、chunked prefill、Flash-Decoding、KV 压缩、prefill/decode 分离、speculative decoding。COS 511 读 OCO 书第 10 章：KV 淘汰和自适应 regret，都是在非平稳环境里做取舍。</p>
 <p><strong>科学空间给出两个视角：</strong></p>
 <ul>
@@ -1423,6 +1898,20 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li>【复现】fixed-share 的界（OCO 书 10.3 节）。</li>
 </ol>
 </li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>调参一（speculative decoding 的最优 γ）：</strong> 接受率 α = 0.8 时，每轮期望生成 (1 − α^(γ+1))/(1 − α) 个 token，γ = 1、2、4、8 时为 1.80、2.44、3.36、4.33。草稿模型一次前向的成本是大模型的 c 倍时，加速比是上式除以 (γc + 1)：
+<ul>
+<li>c = 0.05：γ = 4 时 2.80，γ = 8 时 3.09，还在上升。</li>
+<li>c = 0.2：γ = 4 最好，为 1.87。</li>
+<li>实测你自己的 α 和 c，找出最优 γ，和公式对比。</li>
+</ul>
+</li>
+<li><strong>调参二：</strong> continuous batching 的最大并发数 {8, 32, 128} × chunked prefill 的块大小 {256, 512, 2048}，记录吞吐、首 token 延迟（TTFT）和 token 间延迟（ITL）的 p50 / p99，对照 Sarathi-Serve 讲的取舍。</li>
+<li><strong>大作业（新增）：</strong> <a href="https://courses.cs.washington.edu/courses/cse599k/24au/assignments/assignment_1.pdf" target="_blank" rel="noopener">UW CSE 599K 作业 1</a>：在 nanoGPT 上实现 KV cache，分析每 token 生成时间的趋势，和第 8 周的实现互相印证。</li>
+<li><strong>选做：</strong> 对照 <a href="https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/03_kv-cache" target="_blank" rel="noopener">Raschka 的 KV cache 附录</a>检查索引：这里很容易写错，而且错了也能跑。</li>
+<li><strong>交付：</strong> γ–加速比曲线（实测与公式）；TTFT / ITL 的取舍图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1476,7 +1965,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>给定模型配置、显卡和批大小，能估算同时服务的请求数和吞吐；能说清上下文扩展和 KV 显存之间的取舍。</p>
 </section>
-<section id="w12" class="week"><h2>第 12 周｜分布式训练、量化与无投影方法</h2><p class="meta">3/1–3/7 · 约 18 小时（主线 10、COS 511 5、科学空间 ★ 3） · 科学空间 25 篇 <span class="wkprog" data-week="12"></span></p><blockquote>
+<section id="w12" class="week"><h2>第 12 周｜分布式训练、量化与无投影方法</h2><p class="meta">3/1–3/7 · 约 23 小时（主线 10、COS 511 5、科学空间 ★ 3、代码实战 5） · 科学空间 25 篇 <span class="wkprog" data-week="12"></span></p><blockquote>
 <p><strong>引子：</strong> 主线讲 DDP、FSDP、张量并行和量化，COS 511 第 13 讲讲 Frank–Wolfe。</p>
 <p><strong>科学空间这周有两条线：</strong></p>
 <ul>
@@ -1537,6 +2026,16 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </li>
 <li><strong>作业：</strong> 【原题】2019 年<a href="https://drive.google.com/file/d/1I71WsC5jq225GYCc1T1dNsyfWbX0Qafq/view" target="_blank" rel="noopener">作业 4</a>。</li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>热身（新增）：</strong> <a href="https://github.com/srush/LLM-Training-Puzzles" target="_blank" rel="noopener">LLM-Training-Puzzles</a>：在模拟器里安排数据并行、ZeRO、流水线的通信和显存。</li>
+<li><strong>实现：</strong> 读 <a href="https://github.com/huggingface/picotron" target="_blank" rel="noopener">picotron</a>。数据、张量、流水线、上下文四种并行各占一个文件，每个都不到 300 行。没有多卡就用它的 CPU 模式（<code>--use_cpu</code>），跑一个 2×2×2 的 3D 并行。配读 <a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook" target="_blank" rel="noopener">Ultra-Scale Playbook</a>。</li>
+<li><strong>调参一（量化的账）：</strong> int4 分组量化，每组另存一个 fp16 缩放因子，平均每个权重占 4 + 16/g 比特：g = 32、64、128 时为 4.5、4.25、4.125。扫 {int8, int4, int3} × g ∈ {32, 64, 128, 整行}，画&quot;比特/权重–困惑度&quot;曲线。</li>
+<li><strong>调参二：</strong> AWQ 的核心步骤本身就是一次超参搜索：缩放取 s = s_X^α，在 α ∈ [0, 1] 上网格搜索，让量化误差最小。复现这一步，画误差对 α 的曲线。</li>
+<li><strong>大作业（新增）：</strong> <a href="https://hanlab.mit.edu/courses/2024-fall-65940" target="_blank" rel="noopener">MIT 6.5940</a> 的剪枝和量化 lab；AWQ 的参考实现见 <a href="https://github.com/mit-han-lab/llm-awq" target="_blank" rel="noopener">llm-awq</a>。</li>
+<li><strong>COS 511 实验（无投影方法）：</strong> 在核范数球约束下做矩阵补全，比较 Frank–Wolfe 和投影梯度。Frank–Wolfe 每步只要求最大奇异向量，投影要做完整 SVD。比较每步耗时和收敛曲线。</li>
+<li><strong>交付：</strong> 比特/权重–困惑度曲线；AWQ 的误差–α 曲线。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <p class="order"><b>阅读顺序：</b><a href="https://kexue.fm/archives/11260" title="《重新思考学习率与Batch Size（一）：现状》">11260</a> → <a href="https://kexue.fm/archives/8634" title="《隐藏在动量中的梯度累积：少更新几步，效果反而更好？》">8634</a> → <a href="https://kexue.fm/archives/7302" title="《AdaFactor优化器浅析（附开源实现）》">7302</a>（配分布式）→ <a href="https://kexue.fm/archives/11196" title="《流形上的最速下降：1.  SGD + 超球面》">11196</a> → <a href="https://kexue.fm/archives/10922" title="《msign算子的Newton-Schulz迭代（上）》">10922</a>（配 COS 511）→ VQ 和 STE 那几篇（配量化）。</p>
@@ -1592,7 +2091,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>算出 8 卡 FSDP 训练 7B 的显存和通信量；讲清&quot;Muon 是谱范数球上的 LMO，Newton–Schulz 让它便宜&quot;。</p>
 </section>
-<section id="w13" class="week"><h2>第 13 周｜MDP 与值迭代</h2><p class="meta">3/8–3/14 · 约 16 小时（主线 8、COS 511 6、科学空间 ★ 2） · 科学空间 12 篇 <span class="wkprog" data-week="13"></span></p><blockquote>
+<section id="w13" class="week"><h2>第 13 周｜MDP 与值迭代</h2><p class="meta">3/8–3/14 · 约 21 小时（主线 8、COS 511 6、科学空间 ★ 2、代码实战 5） · 科学空间 12 篇 <span class="wkprog" data-week="13"></span></p><blockquote>
 <p><strong>引子：</strong> 主线和 COS 511 第 14 讲完全重合：同一个 Bellman 方程，一边从动态规划看，一边从线性规划和对偶看（第 8 周读过的 6280 这周回头看）。</p>
 <p><strong>科学空间给出两个视角：</strong></p>
 <ul>
@@ -1635,6 +2134,14 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>调参一（验证推导 1）：</strong> 值迭代把误差降到 1% 需要 ⌈ln 0.01/ln γ⌉ 轮：γ = 0.9、0.99、0.999 时为 44、459、4603。在做市 MDP 上实测，和公式对照。</li>
+<li><strong>调参二：</strong> 用 <a href="https://github.com/vwxyzjn/cleanrl" target="_blank" rel="noopener">CleanRL</a> 的单文件 dqn.py 在 CartPole 上扫：目标网络更新间隔 {1, 500, 5000} 步 × 回放缓冲 {10³, 10⁴, 10⁵} × ε 衰减长度。每组至少 5 个种子，报告均值和置信区间（第 20 周会讲为什么必须这样做）。</li>
+<li><strong>大作业（新增）：</strong> <a href="https://cs224r.stanford.edu/material/hw2/CS224R_2026_Homework_2.pdf" target="_blank" rel="noopener">CS224R 作业 2</a> 第 1 题：网格世界上的表格 Q-learning，换三种奖励设定，解释学到的路径。这一题本身就是一次&quot;奖励设计的扫参&quot;。</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/33_othellogpt/" target="_blank" rel="noopener">1.5.3 OthelloGPT</a>：用线性探针从模型内部读出棋盘状态。&quot;模型里有没有世界状态&quot;，问的正是 MDP 里&quot;状态&quot;的含义。</li>
+<li><strong>交付：</strong> 轮数–γ 表（实测与公式）；DQN 超参网格的学习曲线，带置信带。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <ul class="artlist">
@@ -1664,7 +2171,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>同一个 MDP 能用值迭代、线性规划、生成函数三种方式写出解；能证明值迭代收敛。</p>
 </section>
-<section id="w14" class="week"><h2>第 14 周｜策略梯度与镜像下降</h2><p class="meta">3/15–3/21 · 约 18 小时（主线 9、COS 511 6、科学空间 ★ 3） · 科学空间 10 篇 <span class="wkprog" data-week="14"></span></p><blockquote>
+<section id="w14" class="week"><h2>第 14 周｜策略梯度与镜像下降</h2><p class="meta">3/15–3/21 · 约 24 小时（主线 9、COS 511 6、科学空间 ★ 3、代码实战 6） · 科学空间 10 篇 <span class="wkprog" data-week="14"></span></p><blockquote>
 <p><strong>引子：</strong> 主线讲策略梯度、baseline、GAE、PPO；COS 511 第 15 讲讲线性动力系统，同时，以熵为正则的镜像下降就是 softmax 策略的乘性更新。这是两门课理论上最深的一次交汇。</p>
 <p><strong>科学空间这周的四篇 ★ 是一条完整的链：</strong></p>
 <ul>
@@ -1708,6 +2215,22 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </li>
 <li>重读第 5 周的 <a href="https://kexue.fm/archives/10114" target="_blank" rel="noopener">10114</a>，它用的是同一套 x′ = Ax + Bu 记号。</li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>大作业（新增）：</strong> <a href="https://rail.eecs.berkeley.edu/deeprlcourse/static/homeworks/hw2.pdf" target="_blank" rel="noopener">CS285 作业 2</a>（<a href="https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/main/hw2" target="_blank" rel="noopener">代码</a>，配<a href="https://rail.eecs.berkeley.edu/deeprlcourse/static/sections/section-3.pdf" target="_blank" rel="noopener">第 3 次习题课笔记</a>）。作业自带四组扫参：
+<ul>
+<li>CartPole：批大小 × reward-to-go × 优势归一化，共 8 组；</li>
+<li>HalfCheetah：有无价值基线，以及基线的步数和学习率；</li>
+<li>LunarLander：GAE 的 λ ∈ {0, 0.95, 0.98, 0.99, 1}；</li>
+<li>InvertedPendulum：自由调参，在 10 万步内达到回报 1000。</li>
+</ul>
+</li>
+<li><strong>实现：</strong> 对照 <a href="https://docs.cleanrl.dev/rl-algorithms/ppo/" target="_blank" rel="noopener">CleanRL 的 PPO 文档</a>和 <a href="https://huggingface.co/learn/deep-rl-course/unit8/hands-on-cleanrl" target="_blank" rel="noopener">HF Deep RL 第 8 单元</a>，逐行检查你在主线里写的 PPO。</li>
+<li><strong>调参：</strong> clip ε ∈ {0.1, 0.2, 0.3} × GAE λ ∈ {0.9, 0.95, 0.99} × 每批更新轮数 {4, 10}，同时记录 approx_kl 和 clipfrac。λ 控制偏差和方差的取舍：λ → 1 是蒙特卡洛回报，无偏但方差大；λ → 0 是一步 TD，方差小，但受价值函数误差的影响。</li>
+<li><strong>COS 511 实验（推导 1：镜像下降）：</strong> 3 臂 bandit，softmax 策略。比较普通策略梯度（直接对 logits 做梯度上升）和自然策略梯度 π₊ ∝ π·exp(η·A)，后者就是推导 1 的 KL 镜像下降，也就是 Hedge。初值让最优臂的概率很小，看普通策略梯度会不会在平台上卡很久。</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter2_rl/032_goal_misgen/" target="_blank" rel="noopener">2.3.2 Goal Misgeneralization</a>。</li>
+<li><strong>交付：</strong> CS285 作业 2 的报告；PPO 超参网格的回报曲线和 approx_kl 曲线。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <p class="order"><b>阅读顺序：</b><a href="https://kexue.fm/archives/6705" title="《漫谈重参数：从正态分布到Gumbel Softmax》">6705</a> → <a href="https://kexue.fm/archives/7521" title="《从采样看优化：可导优化与不可导优化的统一视角》">7521</a> → <a href="https://kexue.fm/archives/10289" title="《通向最优分布之路：概率空间的最小化》">10289</a> → <a href="https://kexue.fm/archives/8968" title="《指数梯度下降 + 元学习 = 自适应学习率》">8968</a>，读完回头重读 <a href="https://kexue.fm/archives/7737" title="《殊途同归的策略梯度与零阶优化》">7737</a> 讲 baseline 的那一节。</p>
@@ -1734,7 +2257,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>从零推出 REINFORCE 和最优 baseline；讲清 Hedge、镜像下降、PPO 里 KL 约束三者的关系。</p>
 </section>
-<section id="w15" class="week"><h2>第 15 周｜RLHF 与 LQR</h2><p class="meta">3/22–3/28 · 约 18 小时（主线 9、COS 511 5、科学空间 ★ 4） · 科学空间 20 篇 <span class="wkprog" data-week="15"></span></p><blockquote>
+<section id="w15" class="week"><h2>第 15 周｜RLHF 与 LQR</h2><p class="meta">3/22–3/28 · 约 23 小时（主线 9、COS 511 5、科学空间 ★ 4、代码实战 5） · 科学空间 20 篇 <span class="wkprog" data-week="15"></span></p><blockquote>
 <p><strong>引子：</strong> 主线讲 Bradley–Terry 奖励模型和带 KL 正则的 RLHF。π⋆ ∝ π_ref·exp(r/β) 就是第 0、7、14 周反复出现的那一步 Hedge 更新，这是 COS 511 对这份计划最大的回报。COS 511 第 16 讲讲 LQR。</p>
 <p><strong>科学空间补两块：</strong></p>
 <ul>
@@ -1768,6 +2291,22 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <ul>
 <li><strong>材料：</strong> 控制书第 5 章；2024 年 scribe <a href="https://drive.google.com/file/d/1mzm4bSKTZv26B8NzMplTtYsGW7SJ_y9x/view" target="_blank" rel="noopener">第 19–20 讲</a></li>
 <li><strong>推导：</strong> 【自出】标量 LQR：x′ = x + u，单步代价 x² + u²。Riccati 方程化为 P² − P − 1 = 0，P = 1.618；最优增益 K = P/(1+P) = 0.618，闭环系数 0.382。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 从零写 LoRA（<a href="https://sebastianraschka.com/from-scratch/" target="_blank" rel="noopener">Raschka 的从零系列</a>里有 LoRA 和 DoRA），在 <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener">SmolLM2-135M</a> 上做 SFT，用 <a href="https://huggingface.co/learn/smol-course/" target="_blank" rel="noopener">smol-course</a> 指令微调单元里 TRL 的结果作对照。</li>
+<li><strong>调参一：</strong> LoRA 秩 r ∈ {4, 16, 64} × 学习率 {1e-4, 3e-4, 1e-3}，α/r 固定，再和全参数微调比较。记下每组可训练参数的比例。</li>
+<li><strong>调参二（验证 π⋆ ∝ π_ref·exp(r/β)）：</strong> 4 个动作，π_ref 均匀，r = (1, 0.5, 0, 0)。闭式解：
+<ul>
+<li>β = 0.1：π⋆ = (0.993, 0.007, 0, 0)，E[r] = 0.997，KL = 1.345。</li>
+<li>β = 1：π⋆ = (0.427, 0.259, 0.157, 0.157)，E[r] = 0.556，KL = 0.092。</li>
+<li>用梯度上升直接优化 E[r] − β·KL，确认收敛到闭式解，且目标值等于 β·log Z。</li>
+<li>然后在 ARENA 2.4.1 里扫 KL 系数 β ∈ {0.01, 0.1, 0.5}，画&quot;奖励–KL&quot;前沿。</li>
+</ul>
+</li>
+<li><strong>COS 511 实验（LQR）：</strong> 标量 A = B = Q = R = 1，Riccati 迭代收敛到 P = 1.618（黄金比例），增益 0.618。再扫 R ∈ {0.1, 1, 10}，看控制力度怎样随控制代价变化。</li>
+<li><strong>选做：</strong> <a href="https://courses.grainger.illinois.edu/ECE498JH" target="_blank" rel="noopener">UIUC ECE 498JH</a> 的后训练 MP。</li>
+<li><strong>交付：</strong> LoRA 秩–损失表；奖励–KL 前沿图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1815,7 +2354,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>三行推出 π⋆，并指出它和最大熵分布是同一个计算。</p>
 </section>
-<section id="w16" class="week"><h2>第 16 周｜DPO 与在线控制</h2><p class="meta">3/29–4/4 · 约 17 小时（主线 9、COS 511 5、科学空间 ★ 3） · 科学空间 32 篇 <span class="wkprog" data-week="16"></span></p><blockquote>
+<section id="w16" class="week"><h2>第 16 周｜DPO 与在线控制</h2><p class="meta">3/29–4/4 · 约 22 小时（主线 9、COS 511 5、科学空间 ★ 3、代码实战 5） · 科学空间 32 篇 <span class="wkprog" data-week="16"></span></p><blockquote>
 <p><strong>引子：</strong> 主线讲幻觉、RAG、DPO；COS 511 第 17 讲讲 GPC。两者用的是同一个技巧：换一种参数化，让问题变得好解。DPO 把奖励换成策略的对数比，GPC 把控制器换成扰动反馈。</p>
 <p><strong>科学空间补三块：</strong></p>
 <ul>
@@ -1855,6 +2394,21 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li>【复现】GPC 的 regret 界（控制书第 7 章）。</li>
 </ol>
 </li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 用 <a href="https://huggingface.co/docs/trl/main/en/dpo_trainer" target="_blank" rel="noopener">TRL 的 DPOTrainer</a> 在第 15 周的 SFT 模型上做 DPO，并和你在作业 5 里从零写的 dpo_loss 逐个 batch 对齐数值。</li>
+<li><strong>调参：</strong> β ∈ {0.01, 0.1, 0.5} × 三档学习率。记录：
+<ul>
+<li>chosen 和 rejected 的隐式奖励 β·log(π/π_ref)，以及两者之差（margin）；</li>
+<li>KL(π‖π_ref)；</li>
+<li>chosen 回答本身的对数概率是不是也在下降——margin 变大，不等于 chosen 变得更可能。</li>
+<li>再换 TRL 支持的其他损失（如 IPO）各跑一次。</li>
+</ul>
+</li>
+<li><strong>COS 511 实验（在线控制）：</strong> x′ = 0.9x + u + w，扰动 w 取正弦序列而不是随机噪声。比较固定 LQR 增益和控制书里基于扰动的在线控制器（GPC）的累积代价。</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/11_probing/" target="_blank" rel="noopener">1.3.1 Linear Probes</a>：逐层训练线性探针，L2 正则 ∈ {10⁻⁴, 10⁻², 1}，看信息在哪一层最&quot;线性可读&quot;。</li>
+<li><strong>交付：</strong> β 扫描下的 margin、chosen 对数概率、KL 三条曲线。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -1916,7 +2470,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>写出 DPO 损失；说清它和 CoSENT、多标签交叉熵是同一族损失；说清 GPC 为什么能用 OCO 解。</p>
 </section>
-<section id="w17" class="week"><h2>第 17 周｜GRPO 与 Kalman 滤波</h2><p class="meta">4/5–4/11 · 约 16 小时（主线 9、COS 511 5、科学空间 ★ 1、复盘 1） · 科学空间 6 篇 <span class="wkprog" data-week="17"></span></p><blockquote>
+<section id="w17" class="week"><h2>第 17 周｜GRPO 与 Kalman 滤波</h2><p class="meta">4/5–4/11 · 约 22 小时（主线 9、COS 511 5、科学空间 ★ 1、复盘 1、代码实战 6） · 科学空间 6 篇 <span class="wkprog" data-week="17"></span></p><blockquote>
 <p><strong>引子：</strong> 主线按作业 5 讲义一步步推出 GRPO。COS 511 第 18 讲讲 Kalman 滤波，它的稳态方程和第 15 周的 LQR 是同一个 Riccati 方程，答案同样是黄金比例。在量化里，Kalman 滤波常用来估计价格的隐含公允值。</p>
 <p><strong>科学空间这周的用法：</strong></p>
 <ul>
@@ -1954,6 +2508,20 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ol>
 </li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> <a href="https://github.com/Jiayi-Pan/TinyZero" target="_blank" rel="noopener">TinyZero</a>：在 Countdown 任务上直接对基础模型做 RL（基于 veRL）。作者报告 3B 模型能自己学出自我验证，成本不到 30 美元。预算紧就沿用作业 5 的设置（单卡、小模型）。</li>
+<li><strong>调参：</strong> 组大小 G ∈ {4, 8, 16} × KL 系数 {0, 10⁻³, 10⁻²} × 采样温度 {0.7, 1.0}，记录平均奖励、回答长度、熵。G 越大，组内基线越准，但每一步的算力也越多，所以按&quot;每 GPU 小时的奖励提升&quot;来比，不按步数比。</li>
+<li><strong>COS 511 实验（Kalman）：</strong> 标量随机游走，观测噪声方差 r = 1，过程噪声方差 q ∈ {0.01, 0.1, 1, 10}。
+<ul>
+<li>稳态先验方差 M = (q + √(q² + 4q))/2，增益 K = M/(M + 1)，四种 q 下分别为 0.095、0.270、0.618、0.916。</li>
+<li>在模拟数据上跑滤波器，确认增益收敛到这些值。</li>
+<li>再用它估计一条带噪价格序列的&quot;公允值&quot;，扫 q/r，看滞后和噪声之间的取舍。</li>
+</ul>
+</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter2_rl/05_mcts_alphazero/" target="_blank" rel="noopener">2.5 MCTS &amp; AlphaZero</a>。对照着想：AlphaZero 用搜索来改进策略，GRPO 用组内采样来估计优势。</li>
+<li><strong>交付：</strong> 奖励和长度曲线；K 对 q 的表（实测与公式）。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <ul class="artlist">
@@ -1975,7 +2543,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>推出 GRPO 的优势；说清 LQR 与 Kalman 的对偶，以及组内均值为什么不是最优 baseline。</p>
 </section>
-<section id="w18" class="week"><h2>第 18 周｜RL 变体与谱滤波</h2><p class="meta">4/12–4/18 · 约 18 小时（主线 9、COS 511 5、科学空间 ★ 4） · 科学空间 17 篇 <span class="wkprog" data-week="18"></span></p><blockquote>
+<section id="w18" class="week"><h2>第 18 周｜RL 变体与谱滤波</h2><p class="meta">4/12–4/18 · 约 23 小时（主线 9、COS 511 5、科学空间 ★ 4、代码实战 5） · 科学空间 17 篇 <span class="wkprog" data-week="18"></span></p><blockquote>
 <p><strong>引子：</strong> 主线讲 Dr. GRPO、RFT、MaxRL、GSPO、OPD 和 RL 训练框架 HybridFlow；COS 511 第 19 讲讲谱滤波，和第 5 周的 Mamba 形成对照：同一个&quot;长记忆&quot;问题，一个靠学习，一个靠矩阵理论。</p>
 <p><strong>科学空间的两个连接：</strong></p>
 <ul>
@@ -2012,6 +2580,20 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li>【自出】10×10 Hilbert 矩阵 Hᵢⱼ = 1/(i+j−1) 的特征值从约 1.75 降到 10⁻¹³ 量级。结合第 15 周推导 5（Eckart–Young），说明为什么取前几个特征向量就够了。</li>
 </ol>
 </li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>调参（验证推导 2）：</strong> 同一组提示，扫三个开关：
+<ul>
+<li>优势是否除以组内标准差（GRPO 原版除，<a href="https://arxiv.org/abs/2503.20783" target="_blank" rel="noopener">Dr. GRPO</a> 不除）；</li>
+<li>长度归一化是按序列平均还是按 token 求和；</li>
+<li>每批的 off-policy 更新轮数 {1, 2, 4}。</li>
+<li>记录按难度分桶后的有效梯度权重、回答长度、准确率。推导 2 预言：除以标准差会同时放大最难和最容易的题。</li>
+</ul>
+</li>
+<li><strong>大作业（新增）：</strong> <a href="https://cs224r.stanford.edu/material/hw2/CS224R_2026_Homework_2.pdf" target="_blank" rel="noopener">CS224R 作业 2</a> 第 2–3 题：带 GAE、对 BC 参考策略加反向 KL 罚项的 PPO，以及离策略 actor-critic。作业要求比较&quot;2 个 critic、UTD = 1&quot;和&quot;10 个 critic、UTD = 5&quot;两组设置。</li>
+<li><strong>COS 511 实验（谱滤波）：</strong> 生成一个转移矩阵特征值接近 1 的线性动力系统，比较 AR(k) 回归和谱滤波（用 Hilbert 型矩阵的前 k 个特征向量做特征）的预测误差，k ∈ {4, 8, 16, 24}。对照推导 2 的特征值衰减。</li>
+<li><strong>交付：</strong> 归一化开关组合的准确率 / 长度表；谱滤波与 AR(k) 的误差对 k 的曲线。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -2057,7 +2639,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>比较 HiPPO、谱滤波、Mamba 三种长记忆方案；能说清 GRPO 的标准差归一化在按难度做什么加权。</p>
 </section>
-<section id="w19" class="week"><h2>第 19 周｜数据清洗与 boosting</h2><p class="meta">4/19–4/25 · 约 17 小时（主线 9、COS 511 5、科学空间 ★ 3） · 科学空间 20 篇 <span class="wkprog" data-week="19"></span></p><blockquote>
+<section id="w19" class="week"><h2>第 19 周｜数据清洗与 boosting</h2><p class="meta">4/19–4/25 · 约 22 小时（主线 9、COS 511 5、科学空间 ★ 3、代码实战 5） · 科学空间 20 篇 <span class="wkprog" data-week="19"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是 CS336 作业 4：抽取、过滤、MinHash 去重。COS 511 讲 boosting。两者的共同点是&quot;把很多弱信号组合成可靠的判断&quot;。</p>
 <p><strong>科学空间补四块：</strong></p>
 <ul>
@@ -2086,6 +2668,21 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <ul>
 <li><strong>推导：</strong> 【复现】用 OCO 推出 boosting 的保证（OCO 书第 11 章），配 2019 年 <a href="https://drive.google.com/open?id=1pXjMEHqvmmi4WQ-R9u0TCM0Qm-RL7Ct0" target="_blank" rel="noopener">boosting 笔记</a>。</li>
 <li><strong>作业：</strong> 【原题】2019 年<a href="https://drive.google.com/open?id=1f6ypY79wHWrCqbVnB1bz2JjScRMytLrI" target="_blank" rel="noopener">作业 5</a>。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 读 <a href="https://github.com/huggingface/datatrove" target="_blank" rel="noopener">datatrove</a> 的 <a href="https://github.com/huggingface/datatrove/blob/main/examples/fineweb.py" target="_blank" rel="noopener">fineweb.py</a>（完整复现 FineWeb 的处理流程），和你在作业 4 里写的过滤、去重一步步对照。</li>
+<li><strong>调参（MinHash 的 S 曲线）：</strong> 把哈希分成 b 个带、每带 r 个。两篇 Jaccard 相似度为 s 的文档成为候选对的概率是 1 − (1 − s^r)^b，阈值约为 (1/b)^(1/r)：
+<ul>
+<li>(b, r) = (16, 8)：阈值 0.707；s = 0.7 时概率 0.613，s = 0.8 时 0.947。</li>
+<li>(32, 4)：阈值 0.42；s = 0.5 时已有 0.873，误报多。</li>
+<li>(8, 16)：阈值 0.878；s = 0.8 时只有 0.204，漏报多。</li>
+<li>在作业 4 的数据上实测每组 (b, r) 的去重比例，和理论曲线对比。</li>
+</ul>
+</li>
+<li><strong>COS 511 实验（boosting）：</strong> 把几条启发式质量规则（长度、符号比例、重复行比例等）当作弱分类器，用 AdaBoost 组合，以 <a href="https://huggingface.co/HuggingFaceFW/fineweb-edu-classifier" target="_blank" rel="noopener">FineWeb-Edu 分类器</a>的打分作标签。扫轮数 T ∈ {5, 20, 100}，检查训练误差是否在 exp(−2Σγₜ²) 之下，γₜ = ½ − εₜ。</li>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/34_superposition/" target="_blank" rel="noopener">1.5.4 Superposition</a>：扫特征稀疏度和重要性，画出叠加的相图。</li>
+<li><strong>交付：</strong> (b, r) 的理论与实测对比图；AdaBoost 训练误差与界的对比图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -2131,7 +2728,7 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>解释&quot;20 带 × 5 行&quot;的选择；说清 MinHash 和 SimHash 各自近似哪种相似度。</p>
 </section>
-<section id="w20" class="week"><h2>第 20 周｜评估的统计学</h2><p class="meta">4/26–5/2 · 约 16 小时（主线 9、COS 511 2、科学空间 ★ 3、整理 2） · 科学空间 10 篇 <span class="wkprog" data-week="20"></span></p><blockquote>
+<section id="w20" class="week"><h2>第 20 周｜评估的统计学</h2><p class="meta">4/26–5/2 · 约 20 小时（主线 9、COS 511 2、科学空间 ★ 3、整理 2、代码实战 4） · 科学空间 10 篇 <span class="wkprog" data-week="20"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是 ARENA 第 3 章：一次评估的结果有多可信。科学空间这周补的正是你做量化最熟悉的问题：</p>
 <ul>
 <li>样本少的时候，平均分可不可信。</li>
@@ -2161,6 +2758,18 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li><strong>动手：</strong> ARENA <a href="https://learn.arena.education/chapter3_llm_evals/01_intro_evals/" target="_blank" rel="noopener">3.1</a> 至 <a href="https://learn.arena.education/chapter3_llm_evals/05_ai_control/" target="_blank" rel="noopener">3.5</a>。</li>
 <li><strong>COS 511 选读：</strong> OCO 书第 12–13 章，或控制书第 8–9 章。</li>
 </ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>实现：</strong> 用 <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">lm-evaluation-harness</a> 评估你自己训过的模型：第 8 周的 GPT-2 124M，第 15–17 周 SmolLM2 的 SFT、DPO、GRPO 版本。</li>
+<li><strong>调参（评估本身也有超参）：</strong> few-shot 数 {0, 5, 10} × 3 种提示模板，在同一个题集上评估：
+<ul>
+<li>用推导 1 的标准误判断模板之间的差异是否显著；</li>
+<li>用推导 2 的配对差分比较两个模型，看同题配对让方差降了多少；</li>
+<li>用推导 4 量化选择偏差：在开发集上挑出最好的模板，再到留出集上重测，看高估了多少。</li>
+</ul>
+</li>
+<li><strong>交付：</strong> 一张带误差棒的&quot;模型 × 模板&quot;对比表。</li>
+</ul>
 <h3>科学空间导读</h3>
 <div class="kx">
 <ul class="artlist">
@@ -2181,14 +2790,14 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <h3>过关</h3>
 <p>给评估结果配上置信区间，对&quot;挑最好&quot;做偏差修正，对小样本做收缩。</p>
 </section>
-<section id="w21" class="week"><h2>第 21 周｜对齐科学与 COS 511 复习</h2><p class="meta">5/3–5/9 · 约 15 小时（主线 7、COS 511 复习 6、科学空间 ★ 2） · 科学空间 11 篇 <span class="wkprog" data-week="21"></span></p><blockquote>
+<section id="w21" class="week"><h2>第 21 周｜对齐科学与 COS 511 复习</h2><p class="meta">5/3–5/9 · 约 19 小时（主线 7、COS 511 复习 6、科学空间 ★ 2、代码实战 4） · 科学空间 11 篇 <span class="wkprog" data-week="21"></span></p><blockquote>
 <p><strong>引子：</strong> 主线是 ARENA 第 4 章，每一节都对应吴翼课件的某一部分：涌现性失对齐对应第 10 讲第 64–73 页，persona vectors 对应第 8 讲的词向量算术，推理模型解释对应第 10 讲第 78–91 页。苏剑林讲词向量的文章里也观察到向量加减带语义；归因方法（积分梯度）是理解模型内部的另一条路。</p>
 <p>COS 511 总复习的新做法：「让炼丹更科学一些」整个系列，就是把 OCO 工具用到 LLM 训练上。所以复习时挑其中四篇，先合上原文、用 COS 511 的工具自己证，再对照原文。</p>
 <p><strong>新增：</strong> 本周主线全部内容。</p>
 </blockquote>
 <h3>主线</h3>
 <ul>
-<li>ARENA <a href="https://learn.arena.education/chapter4_alignment_science/1_emergent_misalignment/" target="_blank" rel="noopener">4.1</a>、<a href="https://learn.arena.education/chapter4_alignment_science/2_science_misalignment/" target="_blank" rel="noopener">4.2</a>、<a href="https://learn.arena.education/chapter4_alignment_science/3_reasoning_models/" target="_blank" rel="noopener">4.3</a>、<a href="https://learn.arena.education/chapter4_alignment_science/4_persona_vectors/" target="_blank" rel="noopener">4.4</a>、<a href="https://learn.arena.education/chapter4_alignment_science/5_investigator_agents/" target="_blank" rel="noopener">4.5</a></li>
+<li>ARENA <a href="https://learn.arena.education/chapter4_alignment_science/1_emergent_misalignment/" target="_blank" rel="noopener">4.1</a>、<a href="https://learn.arena.education/chapter4_alignment_science/2_science_misalignment/" target="_blank" rel="noopener">4.2</a>、<a href="https://learn.arena.education/chapter4_alignment_science/3_reasoning_models/" target="_blank" rel="noopener">4.3</a>、<a href="https://learn.arena.education/chapter4_alignment_science/4_persona_vectors/" target="_blank" rel="noopener">4.4</a>（4.5 移到第 22 周）</li>
 <li>【自出】（新增）积分梯度的完备性。f(x) = x₁x₂，x = (1, 2)，基线取 0：
 <ul>
 <li>IG₁ = x₁·∫₀¹ (αx₂) dα = 1，IG₂ = x₂·∫₀¹ (αx₁) dα = 1。</li>
@@ -2201,6 +2810,12 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <ul>
 <li>【复现】闭卷重写 9 个核心证明，每个写完对照原书：Hedge（1.3 节）、OGD（3.1 节）、对数 regret（3.3 节）、ONS（4.4 节）、RFTL 和镜像下降（5.2–5.3 节）、EXP3（6.2 节）、极小极大定理（8.3 节）、online-to-batch（9.2 节）、值迭代（控制书 3.4 节）。</li>
 <li>【复现·科学空间】闭卷证明以下四篇的主结论，再对照原文：<a href="https://kexue.fm/archives/9902" target="_blank" rel="noopener">《让炼丹更科学一些（一）》</a>、<a href="https://kexue.fm/archives/11480" target="_blank" rel="noopener">《（三）》</a>、<a href="https://kexue.fm/archives/11804" target="_blank" rel="noopener">《（七）》</a>、<a href="https://kexue.fm/archives/11882" target="_blank" rel="noopener">《（九）》</a>。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>ARENA（新增）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/13_saes/" target="_blank" rel="noopener">1.3.3 Sparse Autoencoders</a>：字典大小 {4×, 8×, 16×} × 三档 L1 系数，画 L0（每个 token 激活的特征数）对重构误差的 Pareto 前沿，并统计死特征的比例。</li>
+<li><strong>实现：</strong> 积分梯度。黎曼和的步数 m ∈ {10, 50, 300}，看完备性误差 |Σ IGᵢ − (f(x) − f(x′))| 怎样随 m 下降。先在主线推导的 f = x₁x₂ 上验证，再用到真实模型上。</li>
+<li><strong>交付：</strong> SAE 的 Pareto 前沿图。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -2228,12 +2843,18 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ul>
 </div>
 </section>
-<section id="w22" class="week"><h2>第 22 周｜收尾与自测期末</h2><p class="meta">5/10–5/16 · 约 14 小时 · 科学空间 4 篇 <span class="wkprog" data-week="22"></span></p><blockquote>
+<section id="w22" class="week"><h2>第 22 周｜收尾与自测期末</h2><p class="meta">5/10–5/16 · 约 18 小时（含代码实战 4） · 科学空间 4 篇 <span class="wkprog" data-week="22"></span></p><blockquote>
 <p><strong>引子：</strong> 两条线都收尾。主线补完前面欠下的推导卡片和作业。COS 511 做一次闭卷自测，检验整门课是否真正学会。2026 年的期末考题没有公开，所以这份自测由教材章末习题拼成。科学空间读优化理论系列的最新几篇作为结束：它们用到的工具，这时你已经全部学过。</p>
 </blockquote>
 <ul>
 <li><strong>主线：</strong> 补完前面欠下的推导卡片和作业。</li>
 <li><strong>COS 511 自测期末：</strong> 【原题】从 OCO 书第 1–11 章、控制书第 3–7 章和第 13 章的章末习题里，每章抽 1–2 题，组成一份 3 小时的闭卷考试。</li>
+</ul>
+<h3 class="lab">代码实战与调参</h3>
+<ul>
+<li><strong>ARENA（新增，三选二）：</strong> <a href="https://learn.arena.education/chapter1_transformer_interp/14_activation_oracles/" target="_blank" rel="noopener">1.3.4 Activation Oracles</a>、<a href="https://learn.arena.education/chapter1_transformer_interp/22_sae_circuits/" target="_blank" rel="noopener">1.4.2 SAE Circuits</a>、<a href="https://learn.arena.education/chapter4_alignment_science/5_investigator_agents/" target="_blank" rel="noopener">4.5 Investigator Agents</a>（从第 21 周移来）。</li>
+<li><strong>复跑：</strong> 从前面的实验里挑一个结论最&quot;意外&quot;的，用 5 个种子重跑，报告均值 ± 标准误，看结论是否还成立。</li>
+<li><strong>整理：</strong> 把 24 周的实验整理成一个代码作品集。每个实验一个 README，按&quot;问题 → 理论预期 → 设置 → 结果图 → 结论&quot;来写。</li>
 </ul>
 <h3>科学空间导读</h3>
 <div class="kx">
@@ -2245,10 +2866,13 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 </ul>
 </div>
 </section>
-<section id="w23" class="week"><h2>第 23 周｜综合项目，五选一</h2><p class="meta">5/17–5/23 · 一周</p><ul>
+<section id="w23" class="week"><h2>第 23 周｜综合项目，七选一</h2><p class="meta">5/17–5/23 · 一周</p><blockquote>
+<p><strong>硬性要求（新增）：</strong> 不论选哪个，都要有一组系统的扫参，至少 3 个种子，结果带误差棒；README 按&quot;问题 → 理论预期 → 设置 → 结果 → 结论&quot;来写。</p>
+</blockquote>
+<ul>
 <li><strong>A. 订单流语言模型：</strong> Transformer 和状态空间模型各做一版，生成结果放进 lob-engine 回放，再用 <a href="https://arxiv.org/abs/2502.09172" target="_blank" rel="noopener">LOB-Bench</a> 评测。</li>
 <li><strong>B. 迷你推理引擎：</strong> 和 nano-vllm 比较 p99 延迟。</li>
-<li><strong>C. 前沿实验室方向：</strong> 跑通 <a href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener">nanochat</a>，或完成作业 5 的 try_your_own。</li>
+<li><strong>C. 前沿实验室方向：</strong> 跑通 <a href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener">nanochat</a>（8×H100 约 4 小时、约 100 美元，覆盖分词、预训练、SFT、评估、推理整条流水线），或完成作业 5 的 try_your_own。</li>
 <li><strong>D. COS 511 方向：</strong> 用万能组合或 ONS 在真实股票数据上做在线组合；或者用 Hedge 在几种做市报价策略之间在线切换。</li>
 <li><strong>E. 复现一篇科学空间：</strong>
 <ul>
@@ -2257,6 +2881,8 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li>或复现 NTK-RoPE 的长度外推（<a href="https://kexue.fm/archives/9675" target="_blank" rel="noopener">9675</a>）。</li>
 </ul>
 </li>
+<li><strong>F. ARENA 月度算法题（新增）：</strong> 从 <a href="https://learn.arena.education/chapter1_transformer_interp/monthly_algorithmic/" target="_blank" rel="noopener">Monthly Algorithmic Problems</a> 里选一题：先训练一个小 Transformer 解出指定的算法任务，再完整解释它的机制。</li>
+<li><strong>G. 速通消融（新增）：</strong> 在 <a href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener">modded-nanogpt</a> 上，按单卡缩小规模，挑一项改动（Muon、QK 归一化、logit 软截断……）做消融：在固定的 token 预算内比较验证损失，扫它的关键超参。</li>
 </ul>
 </section>
 <section id="standards"><h2>"学会"的标准</h2>
@@ -2280,6 +2906,13 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 <li>每篇 ★ 的&quot;讲什么 / 盯住 / 对应&quot;三点，都写进推导卡片背面。</li>
 <li>【复现·科学空间】的推导，都能先自己推出，再和原文对上。</li>
 <li>☆ 和支线读到多少算多少，不设硬指标。</li>
+</ul>
+<h2>代码实战</h2>
+<ul>
+<li>ARENA 39 节全部跑通。第 22 周三选二剩下的那一节，可以留到计划结束以后。</li>
+<li>除 CS336 作业 1–5 外，至少完成 CS224N 作业 2–3、CMU 11-711 作业 1、CS285 作业 2、UW CSE 599K 作业 1。</li>
+<li>四次真实训练都跑过：TinyStories 消融，SmolLM2 的 SFT 和 DPO，GRPO；GPT-2 124M 复现是选做，但推荐。</li>
+<li>每周至少一张&quot;理论预期 vs 实测&quot;的图或表；第 22 周汇总成作品集，每个实验都有 README。</li>
 </ul>
 
 </section>

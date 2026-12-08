@@ -1,4 +1,4 @@
-=== 8 | 训练、KV cache 实现与博弈 | 2/1–2/7 | 约 18 小时（主线 10、COS 511 5、科学空间 ★ 3）
+=== 8 | 训练、KV cache 实现与博弈 | 2/1–2/7 | 约 24 小时（主线 10、COS 511 5、科学空间 ★ 3、代码实战 6）
 > **引子：** 主线动手：训练、消融、实现 KV cache 和 GQA。COS 511 第 10 讲：两个无悔玩家的平均策略收敛到均衡。
 >
 > **科学空间配实战：**
@@ -34,6 +34,23 @@
      - 一步更新是 (x, y) ← (x − ηy, y + ηx)，矩阵 [[1, −η], [η, 1]] 的特征值模长是 √(1+η²) > 1，所以轨迹向外螺旋发散。
      - 但平均策略仍然会收敛。这就是 GAN 训练不稳定、而 COS 511 只证明平均策略收敛的原因。
      - 配读 [6583](https://kexue.fm/archives/6583)。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **调参一：** [CS336 作业 1](https://github.com/stanford-cs336/assignment1-basics) 自带的 learning_rate 和 batch_size_experiment 两题。
+  - 学习率按 3 倍间隔，从很小一直扫到发散，检验"最优学习率就在发散边缘附近"这句经验之谈。
+  - 批大小从 1 扫到显存上限，每个批大小重新调学习率，和第 9 周推导 3 的 η*(B) 对照。
+- **训练里程碑 1（选做，但推荐）：** 复现 GPT-2 124M。
+  - 两条路：[build-nanogpt](https://github.com/karpathy/build-nanogpt)（PyTorch，配 Karpathy 的 4 小时视频），或 [llm.c](https://github.com/karpathy/llm.c)（C/CUDA）。[llm.c 讨论 #481](https://github.com/karpathy/llm.c/discussions/481) 记录了在 8×A100 上约 90 分钟、约 20 美元跑完的过程。
+  - 在第 6 周准备好的 FineWeb-Edu 上训练，用 HellaSwag 评估。
+  - 之后读 [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt) 的速通记录，看 Muon 等每项改动各省了多少时间。
+- **COS 511 实验（博弈）：** f(x, y) = xy，x 下降、y 上升，η = 0.1，从 (1, 1) 出发。我用代码跑出的结果：
+  - 无约束、同时更新：每步半径乘 √(1 + η²)，100 步后是 1.645 倍。平均迭代也不收敛。原因是梯度无界，无悔定理的前提（有界域）不成立。
+  - 投影到 [−1, 1]² 再同时更新：最后一步一直贴着边界（范数约 1.02），平均迭代却收敛到 0，1000 步后 0.016，10⁴ 步后 0.0018。这正是第 10 讲说的"收敛的是平均，不是最后一步"。
+  - 乐观梯度（OGDA，无约束）：最后一步本身收敛，1000 步后半径 0.0089。
+- **ARENA（新增）：** [1.4.1 Indirect Object Identification](https://learn.arena.education/chapter1_transformer_interp/21_ioi/)，接着 1.2 做电路分析；[0.5.2 GANs](https://learn.arena.education/chapter0_fundamentals/52_gans/)，GAN 就是一个两人博弈，扫判别器与生成器的学习率比 {1, 2, 4}，观察振荡和模式坍塌。
+- **选做：** [UIUC ECE 498JH](https://courses.grainger.illinois.edu/ECE498JH) 的预训练 MP。
+- **交付：** 学习率–损失曲线（标出发散点）；GPT-2 124M 的 HellaSwag 曲线（如果做了）；三种博弈动力学的轨迹图。
 
 ### 科学空间导读
 
@@ -79,7 +96,7 @@
 
 讲清 induction head 的机制；能说清梯度下降-上升为什么发散，而平均策略照样收敛；能用 regret 证明极小极大定理。
 
-=== 9 | 自己做 scaling law 与 bandit | 2/8–2/14 | 约 18 小时（主线 9、COS 511 5、科学空间 ★ 4）
+=== 9 | 自己做 scaling law 与 bandit | 2/8–2/14 | 约 23 小时（主线 9、COS 511 5、科学空间 ★ 4、代码实战 5）
 > **引子：** 主线自建一次 IsoFLOP 实验。COS 511 第 11 讲进入 bandit。
 >
 > **科学空间这周有三处关键帮助：**
@@ -111,6 +128,17 @@
   5. 【自出】（新增）baseline 的威力。第 3 题取 x = 1、δ = 0.1：不减 baseline 时方差是 [(x+δ)⁴ + (x−δ)⁴]/(2δ²) − 4x² = 102.01；减去 f(x) 后两个取值是 2x ± δ，方差只有 0.01，降了约一万倍。
 - **作业：** 【原题】2019 年[作业 3](https://drive.google.com/file/d/1Sfa-REyAWfslK_8AtEJjzfeL5AW0JL9J/view)。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 在自建 scaling law 之前，先做 μP 的 coordinate check（[microsoft/mup](https://github.com/microsoft/mup)）：宽度取 {128, 256, 512, 1024}，训练前几步各层激活的 RMS 在 μP 下应不随宽度变化，在标准参数化下会随宽度增大。
+- **调参一（验证推导 4）：** 在标准参数化和 μP 下各扫"学习率 × 宽度"，画损失对 log 学习率的曲线族。预期：标准参数化下最优学习率随宽度左移，μP 下基本不动（[Tensor Programs V](https://arxiv.org/abs/2203.03466) 图 1）。
+- **COS 511 实验（把调参当 bandit）：** 实现 successive halving，即 [Hyperband](https://arxiv.org/abs/1603.06560) 的内层。
+  - 27 个学习率配置，每轮淘汰 2/3，留下的预算 ×3。
+  - 总预算 108 个单位；全部训满要 729 个单位，省 6.75 倍。
+  - 检验它选出的配置和全网格选出的是否一致。
+- **ARENA（新增）：** [1.5.2 Grokking](https://learn.arena.education/chapter1_transformer_interp/32_grokking/)：权重衰减 λ ∈ {0, 0.3, 1} × 训练集比例 {0.3, 0.5, 0.7}，记录测试准确率突然跃升的步数；看 λ = 0 时还会不会 grok。
+- **交付：** μP 与标准参数化的学习率迁移图；successive halving 和全网格的对比表。
+
 ### 科学空间导读
 
 :::kx
@@ -139,7 +167,7 @@
 
 说清 IsoFLOP 实验里为什么必须用 MuP 或逐个调学习率；能说清外推 100 倍算力时误差会被放大多少；能推出 baseline 降方差的那个数。
 
-=== 10 | GPU 与 FlashAttention | 2/15–2/21 | 约 16 小时（主线 10、COS 511 4、科学空间 ★ 2）
+=== 10 | GPU 与 FlashAttention | 2/15–2/21 | 约 21 小时（主线 10、COS 511 4、科学空间 ★ 2、代码实战 5）
 > **引子：** 系统部分开始：roofline 和 FlashAttention。COS 511 第 12 讲继续讲 bandit 凸优化，可以放轻。
 >
 > 科学空间在系统方面文章不多，但有两篇正好对口：
@@ -171,6 +199,18 @@
 
 - **材料：** 2024 年 scribe [第 12 讲](https://drive.google.com/file/d/1m02sWWk8WR3xlCPqUWRlbe-0ZmkaMbsr/view)；选读 [Lattimore](https://arxiv.org/abs/2402.06535) 第 1–2 章
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **热身（新增）：** [GPU-Puzzles](https://github.com/srush/GPU-Puzzles)（用 Numba 写 CUDA kernel，从 map 一路到 matmul），然后 [Triton-Puzzles](https://github.com/srush/Triton-Puzzles)。
+- **实现：** [Triton 官方教程](https://triton-lang.org/main/getting-started/tutorials/)的 fused softmax、matrix multiplication、fused attention 三篇。逐行读完，再自己重写 matmul。
+- **调参一（roofline）：** matmul 取 M = N = K = 4096、bf16，扫 BLOCK_M/N/K ∈ {32, 64, 128} × num_warps {4, 8} × num_stages {2, 3, 4}，画 TFLOP/s。
+  - 算术强度 = 2MNK / [2(MK + KN + MN)] = 4096/3 ≈ 1365 FLOP/字节，远高于 GPU 峰值算力与带宽之比，所以应该是算力瓶颈。
+  - softmax 每个元素只有几次运算，是带宽瓶颈。两者在 roofline 图上各标一个点。
+- **调参二：** 作业 2 里你写的 FlashAttention 前向，tile 大小 {16, 32, 64, 128}，测吞吐，并记下哪些 tile 大小因共享内存不够而编译失败。
+- **ARENA（新增）：** [1.5.1 Balanced Bracket Classifier](https://learn.arena.education/chapter1_transformer_interp/31_brackets/)。本周推导较重，选这节相对轻的解释性练习。
+- **选做：** [CMU 11-868 LLM Systems](https://llmsystem.github.io/llmsystem2025springhw/) 的 CUDA 作业；[CMU 10-714](https://dlsyscourse.org/assignments/) 的 needle（自己写一个带 GPU 后端的深度学习框架）。
+- **交付：** matmul 配置–TFLOP/s 表；roofline 图。
+
 ### 科学空间导读
 
 :::kx
@@ -189,7 +229,7 @@
 
 用 roofline 解释 FlashAttention 为什么多算反而更快；说出 n > 6d 和 bf16 累加卡在 256 是怎么来的。
 
-=== 11 | KV cache 与推理服务 | 2/22–2/28 | 约 18 小时（主线 11、COS 511 3、科学空间 ★ 4）
+=== 11 | KV cache 与推理服务 | 2/22–2/28 | 约 23 小时（主线 11、COS 511 3、科学空间 ★ 4、代码实战 5）
 > **引子：** 系统部分的重心：PagedAttention、前缀缓存、chunked prefill、Flash-Decoding、KV 压缩、prefill/decode 分离、speculative decoding。COS 511 读 OCO 书第 10 章：KV 淘汰和自适应 regret，都是在非平稳环境里做取舍。
 >
 > **科学空间给出两个视角：**
@@ -221,6 +261,17 @@
 - **推导：**
   1. 【自出】专家 1 前 T/2 轮损失为 0、后 T/2 轮为 1，专家 2 相反。固定 η 的 Hedge 相对"前半跟 1、后半跟 2"这个切换序列的 regret 是 Ω(T)。
   2. 【复现】fixed-share 的界（OCO 书 10.3 节）。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **调参一（speculative decoding 的最优 γ）：** 接受率 α = 0.8 时，每轮期望生成 (1 − α^(γ+1))/(1 − α) 个 token，γ = 1、2、4、8 时为 1.80、2.44、3.36、4.33。草稿模型一次前向的成本是大模型的 c 倍时，加速比是上式除以 (γc + 1)：
+  - c = 0.05：γ = 4 时 2.80，γ = 8 时 3.09，还在上升。
+  - c = 0.2：γ = 4 最好，为 1.87。
+  - 实测你自己的 α 和 c，找出最优 γ，和公式对比。
+- **调参二：** continuous batching 的最大并发数 {8, 32, 128} × chunked prefill 的块大小 {256, 512, 2048}，记录吞吐、首 token 延迟（TTFT）和 token 间延迟（ITL）的 p50 / p99，对照 Sarathi-Serve 讲的取舍。
+- **大作业（新增）：** [UW CSE 599K 作业 1](https://courses.cs.washington.edu/courses/cse599k/24au/assignments/assignment_1.pdf)：在 nanoGPT 上实现 KV cache，分析每 token 生成时间的趋势，和第 8 周的实现互相印证。
+- **选做：** 对照 [Raschka 的 KV cache 附录](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/03_kv-cache)检查索引：这里很容易写错，而且错了也能跑。
+- **交付：** γ–加速比曲线（实测与公式）；TTFT / ITL 的取舍图。
 
 ### 科学空间导读
 

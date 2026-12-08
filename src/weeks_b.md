@@ -1,4 +1,4 @@
-=== 4 | Transformer、KV cache 与万能组合 | 1/4–1/10 | 约 17 小时（主线 8、COS 511 5、科学空间 ★ 3、支线 1）
+=== 4 | Transformer、KV cache 与万能组合 | 1/4–1/10 | 约 22 小时（主线 8、COS 511 5、科学空间 ★ 3、支线 1、代码实战 5）
 > **引子：** 主线是第 9 讲后半和作业 7，第一次算 KV cache 的账。COS 511 讲万能组合和 ONS。两边都是在约束下求最省：KV cache 受显存约束，组合受资金约束。
 >
 > **科学空间补三块：**
@@ -37,6 +37,19 @@
   3. 【复现】ONS 的 regret 是 O(n·log T)（OCO 书 4.4 节）。
   4. 【自出】（新增）用 Jacobi 公式 ∂ log det A/∂A = A⁻ᵀ，验证 ONS 分析里 log det(Aₜ) 的一步增量 ≤ gₜᵀAₜ⁻¹gₜ。配读 [2383](https://kexue.fm/archives/2383)。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 给第 3 周的模型加两个开关：Pre-LN / Post-LN，MHA / MQA / GQA。
+- **调参一（验证推导 2）：** 6 层模型，{Pre-LN, Post-LN} × warmup 步数 {0, 200, 2000} × 峰值学习率 {3e-4, 1e-3, 3e-3}。
+  - [Xiong 等人](https://arxiv.org/abs/2002.04745)的结论是 Post-LN 在输出层附近梯度大，必须靠 warmup。预期 Post-LN 在"无 warmup + 大学习率"时发散，Pre-LN 都能训。
+  - 两者都收敛时，比较谁的最终损失更低，对照科学空间 [9009](https://kexue.fm/archives/9009) 关于"有效深度打折"的说法。
+- **调参二（验证推导 5）：** d_model = 384 固定，头数 h ∈ {1, 6, 24, 96}，即 d_head = 384、64、16、4，比较验证损失。d_head = 4 时，用 torch.linalg.matrix_rank 实测每个头的 512×512 logit 矩阵，秩应不超过 4。
+- **COS 511 实验（万能组合 / ONS）：** 两个资产，一个是现金，另一个每期交替 ×2、×½。
+  - 单持任一资产都不增长；固定再平衡比例 b 时，每两期增长 (1 + b)(1 − b/2)，b = ½ 时最大，为 1.125 倍。
+  - 实现 ONS（OCO 书 4.4 节），跑 T = 1000 期。它与最优固定比例的 log 财富之差应只按 log T 增长。
+- **选做：** [Raschka《LLMs from Scratch》](https://github.com/rasbt/LLMs-from-scratch) 第 4 章及 [KV cache 附录](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04/03_kv-cache)（第 8 周自己实现 KV cache 时对照）。
+- **交付：** Pre/Post-LN 的"能否收敛"网格图；ONS 与最优固定比例的财富曲线。
+
 ### 科学空间导读
 
 :::kx
@@ -72,7 +85,7 @@
 
 当场算出 KV cache 的大小；能讲清"头数增加，参数不变，表达能力却下降"；能讲清"等比例调仓"为什么能从一只不涨的股票里赚到钱。
 
-=== 5 | 新架构与统计学习 | 1/11–1/17 | 约 19 小时（主线 9、COS 511 5、科学空间 ★ 5）
+=== 5 | 新架构与统计学习 | 1/11–1/17 | 约 23 小时（主线 9、COS 511 5、科学空间 ★ 5、代码实战 4）
 > **引子：** 主线全部是新增内容。线性注意力是一个 RNN，delta rule 是一步 OGD，所以第 1 周的特征值分析和 COS 511 的 OGD 在这里合成"序列内部的在线学习"。COS 511 第 7 讲转到统计学习理论。
 >
 > **线性注意力和 DeltaNet 是苏剑林近两年写得最多的方向，本周 ★ 是一条完整的链：**
@@ -115,6 +128,18 @@
   3. 【复现】Sauer 引理与 VC 维（Shalev-Shwartz 第 6 章）。
 - 第 20 周的 [7805](https://kexue.fm/archives/7805) 讨论验证集与测试集分布不一致，正是 PAC 理论里"独立同分布"假设被打破时的情形，届时回头看。
 
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 先读 [mamba-minimal](https://github.com/johnma2006/mamba-minimal)（单文件 Mamba，前向和反向的数值都与官方实现一致）和 [Raschka 的 Gated DeltaNet 附录](https://sebastianraschka.com/llms-from-scratch/ch04/08_deltanet/)。然后在主线"动手"的线性注意力 / delta rule 代码上做一个关联回忆任务：先给若干 key–value 对，隔 Δ 个 token 后用 key 去查 value。
+- **调参一（验证推导 2）：** 衰减 α ∈ {0.9, 0.99, 0.999}，有效记忆长度 1/(1 − α) 分别为 10、100、1000 步。预期 Δ 明显超过这个数以后，回忆准确率掉下来。
+- **调参二（验证推导 4）：** delta rule 的 β ∈ {0.5, 1, 1.5, 2.5} × key {做 L2 归一化, 不做}。
+  - 理论上稳定的条件是 β‖k‖² ∈ [0, 2]。
+  - 所以归一化之后 β = 2.5 也会发散（特征值 1 − 2.5 = −1.5）；不归一化时 ‖k‖ 偏大，β = 0.5 也可能发散。
+- **选做：**
+  - [flash-linear-attention](https://github.com/fla-org/flash-linear-attention)：GLA、DeltaNet、Gated DeltaNet 的 Triton 实现。第 10 周学完 Triton 再回来读它的 kernel。
+  - CS231n [作业 3](https://cs231n.github.io/assignments2025/assignment3/)（2025 版）的 DDPM 一题：连续扩散；LLaDA 可以看成它的离散掩码版本。
+- **交付：** 回忆准确率对 (α, Δ) 的热力图；β × 归一化的稳定性表。
+
 ### 科学空间导读
 
 :::kx
@@ -156,7 +181,7 @@
 
 能从特征值出发解释 L2 归一化；能说清 TTT 和 OGD 是什么关系；能当场算出有限假设类需要的样本量。
 
-=== 6 | 预训练、tokenizer 与 online-to-batch | 1/18–1/24 | 约 17 小时（主线 8、COS 511 5、科学空间 ★ 4）
+=== 6 | 预训练、tokenizer 与 online-to-batch | 1/18–1/24 | 约 22 小时（主线 8、COS 511 5、科学空间 ★ 4、代码实战 5）
 > **引子：** 主线是第 10 讲前半（BERT、T5、GPT、ICL），再从零写 BPE。COS 511 第 8 讲讲 online-to-batch。
 >
 > **科学空间补三块：**
@@ -186,6 +211,20 @@
   1. 【复现】E[f(x̄)] − min f ≤ Regret_T/T（OCO 书 9.2 节）。
   2. 【自出】代入 OGD 的界得 (3/2)·GD/√T；G = 1、D = 2、T = 10⁴ 时为 0.03。
 - **作业：** 【原题】2019 年[作业 2](https://drive.google.com/file/d/1nyL5op0WrtET0KPrlDmZr2OMWJs1AbZ4/view)。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 主线已经做了 BPE（CS336 作业 1 第 2 节）。对照 [minbpe](https://github.com/karpathy/minbpe) 的 exercise.md，把你的实现补到能复现 GPT-4 的切分规则：regex 预切分加特殊 token。
+- **调参（词表大小）：** V ∈ {512, 2k, 8k, 32k}：
+  - 在 TinyStories、一段代码、一段中文上分别算压缩率（字节 / token）。
+  - 用同一个小模型、同样多的训练字节各训一次，**用 bits-per-byte 比较**，不要直接比每个 token 的损失。V 越大，每个 token 装的字节越多，每 token 的损失天然就越大。
+  - 记下嵌入矩阵占总参数的比例 V·d/N 怎样随 V 变化（配读 ★ [9698](https://kexue.fm/archives/9698)，输入输出共享权重）。
+- **COS 511 实验（online-to-batch）：** 单遍流式训练时，同时记录"最后一步的权重"和"权重的滑动平均"（EMA 衰减取 {0.99, 0.999}）在验证集上的损失。
+  - online-to-batch 定理保证的是平均迭代：期望超额风险 ≤ regret/T。
+  - 对照 ★ [11480](https://kexue.fm/archives/11480)（最后一步迭代的收敛）和 ★ [11804](https://kexue.fm/archives/11804)（学习率调度等价于权重平均）。
+- **ARENA（新增）：** [1.3.2 Function Vectors](https://learn.arena.education/chapter1_transformer_interp/12_function_vectors/)：in-context learning 在激活里怎样表示成一个向量。
+- **训练准备：** 按 [build-nanogpt](https://github.com/karpathy/build-nanogpt) 的脚本下载并分词 [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) 的 10B token 样本，给第 8 周复现 GPT-2 用。
+- **交付：** 压缩率表；bits-per-byte 对 V 的曲线。
 
 ### 科学空间导读
 
@@ -231,7 +270,7 @@ N 7758 | 词表粒度对速度的影响，配 tokenizer
 
 BPE 测试通过；能说清"平均迭代有保证，最后一步要额外论证"。
 
-=== 7 | scaling law、MoE 与正则化 | 1/25–1/31 | 约 19 小时（主线 9、COS 511 6、科学空间 ★ 4）
+=== 7 | scaling law、MoE 与正则化 | 1/25–1/31 | 约 24 小时（主线 9、COS 511 6、科学空间 ★ 4、代码实战 5）
 > **引子：** 主线讲 Chinchilla 公式、MoE 和 AdamW，COS 511 讲 FTRL、镜像下降、AdaGrad。这一周科学空间和 COS 511 的重合度最高：
 > - Muon 是谱范数下的最速下降，signSGD/Lion 是 ℓ∞ 范数下的最速下降，普通梯度下降是 ℓ₂ 范数下的最速下降。最速下降的"价值"总是对偶范数（推导 5），COS 511 里镜像下降的 regret 界也是用对偶范数来度量梯度。
 > - 「让炼丹（九）」以 AdaGrad 为源头建立收敛框架，正对 OCO 书 5.6 节。
@@ -265,6 +304,21 @@ BPE 测试通过；能说清"平均迭代有保证，最后一步要额外论证
   2. 【自出】单纯形上以熵为正则的 RFTL 就是 Hedge。**第 15 周还会用到。**
   3. 【复现·科学空间】AdaGrad 的界（OCO 书 5.6 节；[11882](https://kexue.fm/archives/11882)）。
   4. 【自出】Adam 的 vₜ 是带指数遗忘的 AdaGrad 分母；在稀疏坐标上比较两者的有效步长。
+
+<h3 class="lab">代码实战与调参</h3>
+
+- **实现：** 一个 top-k MoE 前馈层（8 个专家选 2 个），两种负载均衡都实现：
+  - 辅助损失（推导 3）。
+  - 无辅助损失的专家偏置（推导 4）：每步把过载专家的偏置减 u、欠载的加 u。偏置只影响"选谁"，不进入加权求和。
+  - 可对照 [Raschka 书](https://github.com/rasbt/LLMs-from-scratch)附录里 Qwen3 MoE 的从零实现。
+- **调参一：** 辅助损失系数 α ∈ {0, 10⁻³, 10⁻², 10⁻¹}，对比偏置更新速率 u ∈ {10⁻⁴, 10⁻³, 10⁻²}。
+  - 记录 MaxVio =（最大负载 − 平均负载）/ 平均负载，以及验证损失。
+  - [论文](https://arxiv.org/abs/2408.15664)的结论：辅助损失要靠大 α 才能压低 MaxVio，代价是损失变差；偏置法能两者兼顾。再看 u 太小、太大时负载各是什么样子。
+- **COS 511 联系：** 偏置更新就是对"各专家负载相等"这组约束做一步对偶（次）梯度上升，u 就是对偶步长。见 [Han & Zhong](https://arxiv.org/abs/2512.03915) 的原始-对偶分析。
+- **调参二（正则化）：** AdamW 的权重衰减 λ ∈ {0, 0.01, 0.1, 0.3}，学习率固定，记录验证损失和权重 RMS 的稳态值，对照 ★ [11267](https://kexue.fm/archives/11267) 对 Adam 每步更新量的估算。
+- **COS 511 实验（AdaGrad）：** 在稀疏特征的在线逻辑回归上，比较对角 AdaGrad 和固定步长 OGD 的 regret（OCO 书 5.6 节，配 ★ [11882](https://kexue.fm/archives/11882)）。
+- **选做：** [CS231n 作业 2](https://cs231n.github.io/assignments2026/assignment2/) 的 BatchNorm 和 Dropout 两题；dropout p ∈ {0, 0.25, 0.5}，看训练和验证的差距。
+- **交付：** 两种负载均衡方案在"MaxVio–验证损失"平面上的散点图。
 
 ### 科学空间导读
 
