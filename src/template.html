@@ -82,6 +82,11 @@ body.only-star li.art:not(.tA), body.only-star li.grp, body.only-star .kx h4{dis
 body.hide-read li.art.done{display:none}
 details.clweek{margin:6px 0; border:1px solid var(--line); border-radius:8px; padding:4px 12px; background:var(--panel)}
 details.clweek summary{cursor:pointer; font-weight:600}
+details.ans{margin:8px 0; border:1px solid var(--line); border-radius:8px; padding:6px 14px; background:var(--panel); scroll-margin-top:calc(var(--hh, 64px) + 12px)}
+details.ans summary{cursor:pointer; line-height:1.7}
+details.ans[open]{border-color:var(--tF)}
+details.ans p{margin:8px 0}
+a.zc{text-decoration:none; border-bottom:1px dashed currentColor}
 .hero{color:var(--muted); margin-top:0}
 footer{color:var(--muted); font-size:13px; padding:30px 40px}
 #importFile{display:none}
@@ -126,6 +131,9 @@ footer{color:var(--muted); font-size:13px; padding:30px 40px}
 {{MATERIALS}}
 </section>
 {{WEEKS}}
+<section id="answers">
+{{ANSWERS}}
+</section>
 <section id="standards"><h2>"学会"的标准</h2>
 {{STANDARDS}}
 </section>
@@ -201,7 +209,15 @@ const obs = new IntersectionObserver(es => {
 document.querySelectorAll('main > section').forEach(s => obs.observe(s));
 function setHH(){ document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px'); }
 window.addEventListener('resize', setHH); setHH();
+function openAns(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id.startsWith('ans-')) return;
+  const d = document.getElementById(id);
+  if (d) { d.open = true; d.scrollIntoView({block: 'start'}); }
+}
+window.addEventListener('hashchange', openAns);
 refresh();
+openAns();
 </script>
 </body>
 </html>

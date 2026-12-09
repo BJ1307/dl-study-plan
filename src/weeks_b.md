@@ -10,6 +10,33 @@
 >
 > **新增：** KV cache 的账、MQA/GQA、用数值验证 speculative decoding。
 
+### 本周学习路线
+
+上周把注意力本身拆开了，这周把它装回一个完整的 Transformer 块，然后第一次算部署的账。顺序是：先数参数（训练时的成本）→ 再看残差和归一化（能不能训深）→ 再看头数（表达能力）→ 最后算 KV cache 和 speculative decoding（推理时的成本）。COS 511 讲万能组合和 ONS。两边的共同主题是"在约束下求最省"：KV cache 受显存约束，投资组合受资金约束。
+
+**第一步｜一个块有多少参数。** 看第 9 讲第 57–101 页和 [CME 295 第 5 讲](https://www.youtube.com/watch?v=25KIyaeI_Fg)。先做主线推导 1：d = 768 时四个投影共 4d² 个参数，和头数无关。记住这个结论，第三步会用到——头数不改变参数量，却会改变表达能力。
+
+**第二步｜残差和归一化：Pre-LN 还是 Post-LN。** 推导 2 先从 Pre-LN 的结构看出 ∂x_L/∂x_l 里含恒等项 I，梯度能直通底层，这是 [Pre-LN](https://arxiv.org/abs/2002.04745)（[Xiong 等人](https://arxiv.org/abs/2002.04745)第 3 节）的看法：Pre-LN 更稳定。科学空间给出另一面，平行读：{{9009}} 把 Pre-LN 的 L 层改写成"更宽、更浅"的网络，说明它的有效深度打了折扣，所以同样层数效果不如 Post-LN。推导 2 要求你写一段话，说明这两种看法怎样同时成立。{{8620}} 把初始化方差、参数化方式和 Norm 放在一起讲，解释残差分支为什么要乘一个小系数，也为第 8 周的消融实验打底。想往深处走：{{8978}} 讲训练 1000 层的 DeepNet，{{8994}} 从 DeepNet 的角度解释为什么需要残差，{{6992}} 说明 BN 让损失面更光滑——正好对上 COS 511 的 β-光滑，{{8027}} 把残差搬到注意力矩阵上。初始化的三篇 {{8747}}、{{7180}}、{{8725}} 解释 BERT 的 0.02、Xavier/He 的几何来历、非方阵怎样取平均，其中 7180 用的"高维几乎正交"就是上周第二步的结论。读完这一步做代码实战的调参一：Pre-LN / Post-LN × warmup × 学习率，看哪些格子发散。
+
+**第三步｜头数：参数不变，表达能力却下降。** 推导 5：单个头的 logit 矩阵 QKᵀ 秩不超过 d_head，n = 512、d_head = 64 时，512×512 的矩阵最多只有 64 个自由维度。头分得越细，每个头越"低秩"。{{7325}} 讲的正是这个瓶颈，并建议增大 key_size；第 5 周的 MLA 加大 head_dim 也和这件事有关。代码实战的调参二把它变成实验：固定 d_model，头数从 1 扫到 96，并用 matrix_rank 实测秩。
+
+**第四步｜推理的账：KV cache。** 自回归生成每一步都要用到之前所有 token 的 K、V，缓存起来就省掉重算，代价是显存。推导 3 给出公式：每个 token = 2·L·n_kv·d_head·字节数，按题中配置是 128 KiB，32k 上下文 4 GiB，换成 32 头 MHA 则是 16 GiB。省显存的思路是减少 n_kv：[MQA](https://arxiv.org/abs/1911.02150) 让所有头共用一组 K、V，[GQA](https://arxiv.org/abs/2305.13245) 折中为分组共用。{{10091}} 是这条路线最好的中文入门，盯住"每一步省下的是哪个维度"；这周读到 GQA 为止，MLA 留到第 5 周。
+
+**第五步｜speculative decoding：用小模型猜，大模型验。** 推导 4 复现 [Leviathan](https://arxiv.org/abs/2211.17192) 定理 3.8：每轮期望生成 (1 − α^(γ+1))/(1 − α) 个 token，α = 0.8、γ = 4 时是 3.36。关键性质是它不改变输出分布，"动手"里用 Monte Carlo 验证：p = (0.8, 0.2)、q = (0.5, 0.5)，采样 10⁶ 次，频率应接近 0.8 和 0.2。然后做[作业 7](https://github.com/openpsi-project/deeplearning2025/blob/master/static_files/homework/Homework_7.pdf) 三题，分别对照 [Transformer-XL](https://arxiv.org/abs/1901.02860)、[Parallel WaveNet](https://arxiv.org/abs/1711.10433) 和 Leviathan；同时做完 ARENA 1.1 后半。订单流支线这周把模型换成 Transformer。
+
+**第六步｜两个延伸问题。** {{8444}} 问：能不能在保持函数不变的前提下把模型加宽、加深？{{9105}} 指出相对位置编码会让 Transformer 失去万能拟合性——这是上周 RoPE 之后值得知道的代价。
+
+**第七步｜COS 511：万能组合和 ONS。** 读 scribe [第 6 讲](https://drive.google.com/file/d/1gqOc0ejP7NvTMDF4cApmsrwzCPGVCJJi/view) 和 OCO 书第 4 章。先做推导 1 建立直觉：一只交替 ×2、×½ 的股票，一直持有不赚钱，每期调回"一半股票一半现金"，两期乘 1.125 倍，20 期后 3.25 倍——赚的是波动的钱。然后推导 2 证明对数财富损失 −log(rₜ·x) 是 exp-concave 的，这比强凸弱，但足够让推导 3 的 ONS 拿到 O(n·log T) regret。ONS 的分析里有一个 log det(Aₜ) 势函数，求导要用 Jacobi 公式，数学支线的 {{2383}} 正好讲这个，配推导 4 用；{{6377}} 的 det(exp(A)) = exp(Tr(A)) 能让你从另一个角度理解第 0 周流模型的 log-det，{{1777}} 补特征值的几何直觉。代码实战的 COS 511 部分把 ONS 跑在同一个两资产例子上，看它和最优固定比例的差是否只按 log T 增长。
+
+**支线。** 生成支线这周是 WGAN 一族，主题是"L 约束"：{{6110}} 的相对判别器，{{6139}} 和 {{6163}} 不需要 L 约束的两种方案，{{8244}} 认为 WGAN 起作用的主要是 L 约束本身而不是 Wasserstein 距离，{{8757}} 用梯度归一化实现 L 约束。
+
+| 主题 | 主线 / COS 511 | 科学空间（平行读） |
+|---|---|---|
+| Pre-LN 与 Post-LN | 主线推导 2；Xiong 等人第 3 节 | {{9009}}、{{8620}} |
+| 头数与低秩瓶颈 | 主线推导 5 | {{7325}} |
+| KV cache 与 MQA/GQA | 主线推导 3；MQA、GQA 论文 | {{10091}} |
+| ONS 里的 log det | OCO 书 4.4 节；COS 511 推导 4 | {{2383}}、{{6377}} |
+
 ### 主线
 
 - **材料：** 第 9 讲第 57–101 页、[CME 295 第 5 讲](https://www.youtube.com/watch?v=25KIyaeI_Fg)、[Pre-LN](https://arxiv.org/abs/2002.04745)、[MQA](https://arxiv.org/abs/1911.02150)、[GQA](https://arxiv.org/abs/2305.13245)
@@ -99,6 +126,37 @@
 > 这是全计划最重的一周，☆ 可以推到第 10 周或第 17 周这种轻的周去读。
 >
 > **新增：** 线性注意力、Mamba-2、Gated DeltaNet、Titans、MLA、扩散语言模型。
+
+### 本周学习路线
+
+这是全计划最重的一周，主线全部是新增内容。贯穿全周的一句话是：**线性注意力是一个 RNN，delta rule 是一步 OGD**。所以第 1 周的特征值分析（RNN 梯度）和 COS 511 第 3 讲的 OGD，在这里合成"序列内部的在线学习"。路线按"先看全景 → 把注意力改写成 RNN → 加遗忘 → 加纠错 → 保证稳定 → 回头看 KV cache 的另一条路（MLA）→ 再看非自回归的扩散语言模型"推进。☆ 很多，可以推到第 10 周或第 17 周这种轻的周去读。COS 511 第 7 讲转到统计学习理论。
+
+**第一步｜先看全景。** 读 Raschka 的 [Beyond Standard LLMs](https://magazine.sebastianraschka.com/p/beyond-standard-llms)、[Full to Hybrid](https://sebastianraschka.com/blog/2026/full-to-hybrid-attention.html) 和 [10 月汇总](https://sebastianraschka.com/blog/2026/open-october-llm-architecture-releases.html)，再看 [CME 295 第 8 讲](https://www.youtube.com/watch?v=rkByitBwAQo)，知道现在的开源模型里哪些层换成了线性注意力或 SSM、为什么要混合。科学空间的 {{11033}} 是同一张全景图的理论版：从模仿 softmax 一路演化到 DeltaNet、GDN，盯住每一代新加的东西——衰减、门控、delta 规则。后面每一步都对应其中一代。
+
+**第二步｜把注意力改写成 RNN。** {{7546}} 讲去掉 softmax、换成核函数后，利用结合律先算 KᵀV，复杂度就变成线性。主线推导 1 把它写成递推：Sₜ = Sₜ₋₁ + vₜφ(kₜ)ᵀ，这就是一个 RNN，转移矩阵是 I，所以永不遗忘。{{10017}} 从反方向看同一件事：普通 softmax 注意力也是 RNN，只不过状态随长度线性增长，这个状态就是第 4 周算过的 KV cache——第 11 周还会带着系统视角重读这篇。
+
+**第三步｜加遗忘：衰减和状态空间模型。** 永不遗忘意味着状态会被塞满。推导 2 加入衰减 α：第 s 步写入的内容在第 t 步只剩 α^(t−s)，有效记忆约 1/(1−α) 步。这正是第 1 周推导 2 的 w^T，只是现在 α < 1 是有意设计的。[Mamba](https://arxiv.org/abs/2312.00752)、[Mamba-2](https://arxiv.org/abs/2405.21060) 让衰减依赖输入（选择性），[Annotated S4](https://srush.github.io/annotated-s4/) 从连续时间线性系统讲起；{{10114}} 讲线性系统和 HiPPO 矩阵，第 15、18 周的 COS 511 线性动力系统要用，这周先读一遍。代码实战的调参一检验这一步：α = 0.9、0.99、0.999 时，关联回忆准确率应在间隔超过 10、100、1000 步后掉下来。
+
+**第四步｜加纠错：delta rule 就是一步 OGD。** 衰减只会整体遗忘，不会"改写错的那条记忆"。推导 3：对 ½‖S·k − v‖² 做一步梯度下降，就得到 delta rule S(I − βkkᵀ) + βvkᵀ——状态 S 是参数，每个 token 是一轮在线学习，这就是 COS 511 的 OGD。[Gated DeltaNet](https://arxiv.org/abs/2412.06464) 把衰减和 delta rule 合在一起，[Titans](https://arxiv.org/abs/2501.00663) 把这个想法推到更一般的"测试时学习"。{{11993}} 以"平均"为线索从注意力走到 TTT，TTT 就是在序列内部做在线学习，和 COS 511 是同一个问题设定——这是本周过关要讲清的一点。
+
+**第五步｜保证稳定：为什么要 L2 归一化。** 推导 4：I − βkkᵀ 的特征值是 1 和 1 − β‖k‖²，只有 β‖k‖² ∈ [0, 2] 时才稳定；‖k‖² = 4、β = 1 时出现特征值 −3，状态按 3ᵗ 爆炸。{{11486}} 讲的正是这个结论，和推导 4 平行。"动手"里故意不做归一化看状态爆炸，代码实战的调参二再系统地扫 β × 是否归一化。相关的细节：{{11563}} 证明 DeltaNet 核心逆矩阵的元素总在 [−1, 1] 内，{{11072}} 给出分块并行要用的三角阵求逆，{{11945}}、{{12029}} 讨论 GDN2 的稳定性修正，{{11320}} 解释为什么线性注意力要加 short conv，{{9889}} 说明线性注意力在"专注"能力上差在哪里。读到这里先做"动手"：实现线性注意力的并行和递推两种形式并断言一致，再加衰减和 delta rule；同时读 [mamba-minimal](https://github.com/johnma2006/mamba-minimal) 对照。
+
+**第六步｜从 softmax 注意力"线性化"出 GDN。** 前面是从线性注意力往上加东西，{{11823}} 走反方向：从 softmax 注意力一步步近似出 Gated DeltaNet，盯住每一步近似丢掉了什么。它的数学前置是 {{11814}}（LogSumExp 和 Softmax 的泰勒展开），要先读。{{11980}} 把 softmax 注意力连续化，是同一思路的延伸。其他线性化路线当作对照：随机投影的 {{7921}}，怎样给线性注意力加 RoPE 的 {{8338}}，作为无限维线性注意力的 {{8601}}，矩阵分解路线的 {{8180}}，VQ 路线的 {{9844}}、{{9862}}。2021–2022 年的高效架构当历史读：{{8431}}、{{8934}}、{{8990}}、{{9052}}（FLASH / GAU）。
+
+**第七步｜KV cache 的另一条路：MLA。** 线性注意力是"把状态压成固定大小"，[DeepSeek-V2](https://arxiv.org/abs/2405.04434) 的 MLA 是"保留 softmax 注意力，但把 K、V 压进低维潜变量"。这接着第 4 周的 {{10091}}（这周读完 MLA 部分）。推导 5 按 DeepSeek-V3 配置算出每层每个 token 只存 576 个数，同头数的 MHA 要 40,960 个。{{10907}} 用消融实验拆开 MLA 的三个成分（加大 head_dim、Partial RoPE、KV 共享），其中"加大 head_dim"正是第 4 周低秩瓶颈的延续；{{11111}} 从理论上解释上篇的实验。
+
+**第八步｜扩散语言模型。** 最后换一个完全不同的方向：不按顺序生成，而是从全掩码开始逐步去掩码。[LLaDA](https://arxiv.org/abs/2502.09992) 第 2 节证明掩码扩散的目标是负对数似然的上界（推导 6）。要看懂它，先补连续扩散：生成支线的 {{7038}} 说明去噪自编码器学到的其实是得分函数，{{9119}}、{{9152}}、{{9164}} 给出 DDPM 的三种推导；读完再看 LLaDA，会明白掩码扩散和 DDPM 的对应关系。CS231n 作业 3 的 DDPM 一题是配套的选做。
+
+**第九步｜COS 511：统计学习理论。** 读 Shalev-Shwartz 第 2–6 章和 scribe [第 7 讲](https://drive.google.com/file/d/1Ak34UW6Au0DjqmoGJdiaHinkZA-U2s1V/view)，以及 2019 年[第 2 讲](https://drive.google.com/file/d/1h2w5_NySVSsScQCsborb8dw4LoPZorAM/view)、[第 3 讲](https://drive.google.com/open?id=1VQxeT6m2h8PMi8Hc9XfQyycOX-oJWsd3)。之前五周都是在线设定（数据可以是对抗的），这里换成"数据独立同分布"的批量设定。推导 1 证明有限假设类的样本复杂度，推导 2 算出 |H| = 1000、ε = δ = 0.05 时要 2120（一致收敛）或 8478（ERM）个样本，推导 3 用 Sauer 引理和 VC 维处理无限假设类。第 6 周的 online-to-batch 会把在线和批量两种设定接起来。第 20 周的 [7805](https://kexue.fm/archives/7805) 讨论验证集与测试集分布不一致，正是"独立同分布"被打破的情形，届时回头看。订单流支线这周做一个状态空间版本。
+
+| 主题 | 主线 / COS 511 | 科学空间（平行读） |
+|---|---|---|
+| 线性注意力 = RNN | 主线推导 1 | {{7546}}、{{10017}} |
+| 衰减与 SSM | 主线推导 2；Mamba、Annotated S4 | {{11033}}、{{10114}} |
+| delta rule = 一步 OGD | 主线推导 3；Gated DeltaNet、Titans | {{11033}}、{{11993}} |
+| delta rule 的稳定性 | 主线推导 4 | {{11486}} |
+| MLA 的 KV cache | 主线推导 5；DeepSeek-V2 | {{10907}}、{{11111}} |
+| 掩码扩散 | 主线推导 6；LLaDA 第 2 节 | {{9119}}、{{9152}}、{{9164}} |
 
 ### 主线
 
@@ -193,6 +251,32 @@
 >
 > **新增：** 实现 BPE、手算 GPT-2 参数、现代组件（RMSNorm、SwiGLU、GQA）。
 
+### 本周学习路线
+
+前五周讲的是"模型长什么样"，这周开始讲"模型怎样被训练出来"。主线是第 10 讲前半，顺序是：先看三种预训练范式，弄清为什么今天几乎都是 Decoder-only → 再数清一个 GPT-2 的每一个参数 → 最后回到最前端，把文本切成 token 的那一步（BPE）亲手写出来。COS 511 第 8 讲讲 online-to-batch：把在线算法的 regret 变成批量学习的泛化保证，这正好回答了"SGD 训练出来的模型为什么能泛化"。
+
+**第一步｜三种预训练范式只是掩码不同。** 看[第 10 讲课件](https://openpsi-project.github.io/DeepLearning2025/static_files/ppt/lec10-4-21-watermark.pdf)第 1–26 页（BERT、T5、GPT、ICL），配 [CS336 第 1 讲](https://cs336.stanford.edu/lectures/?trace=lecture_01) 和 [CME 295 第 2 讲](https://www.youtube.com/watch?v=GaIeu3npx04)。科学空间的 {{6933}} 和课件第 6–26 页平行：同一个 Transformer，换一种注意力掩码，就能在语言模型和 Seq2Seq 之间切换，读的时候把 BERT、T5、GPT 的三种掩码矩阵画出来。接着问"为什么最后是 Decoder-only 胜出"：{{9529}} 从注意力矩阵的秩给出解释——双向注意力会低秩，因果注意力的矩阵是下三角、满秩的，用的是第 0 周流模型里"三角阵行列式等于对角元之积"同一个事实；{{9547}} 是它的 FAQ。课件里的 ICL 可以和 {{7764}} 对照：BERT 的 MLM 加上模板（PET）也能小样本学习；{{8671}} 讲 NSP 的零样本效果，{{9648}} 把注意力看成广义的朴素贝叶斯。
+
+**第二步｜数清 GPT-2 的每一个参数。** 有了结构，就要会算账。读 [CS336 第 3 讲](https://github.com/stanford-cs336/lectures/blob/main/lecture_03.pdf) 和 [Raschka 架构对比](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison)，然后做推导 1：12 层 × 12d²、词嵌入、位置嵌入，合计 124,318,464——前提是输入嵌入和输出层共享权重。推导 2 问不共享会怎样：多 31%。{{9698}} 专门讨论共享的利弊，盯住共享时初始化方差怎样影响输出 logits；{{9046}} 问一个相关的问题：语言模型里有没有"无法预测的词"。推导 3 是 [CS336 作业 1 讲义](https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf)的 transformer_accounting，把 FLOPs 也算进来。
+
+**第三步｜现代组件：SwiGLU 怎样保持参数量不变。** 今天的模型把 LayerNorm 换成 RMSNorm、FFN 换成 SwiGLU、MHA 换成 GQA（第 4 周）。推导 5：SwiGLU 有三个矩阵，要和 4d 宽的普通 FFN 参数持平，隐层要取 8d/3，d = 768 时约 2048。激活函数这一组是背景：{{4647}} 讲激活函数的设计原则，{{7309}} 推导 GELU 的初等近似，{{8833}} 是最简单的 ReLU 光滑近似，{{11233}} 给出 ReLU、GeLU、Swish 之间的一个恒等式。
+
+**第四步｜tokenizer：从贪心合并到概率切分。** 最后回到最前端。先看 [Karpathy 讲分词](https://www.youtube.com/watch?v=zduSFxRajkE)，再做推导 4：讲义第 2 节的 BPE 例子先手算合并过程，然后写[作业 1](https://github.com/stanford-cs336/assignment1-basics) 第 2 节的 BPE；代码实战里再对照 minbpe 补上 GPT-4 的切分规则。BPE 是贪心合并，科学空间给出另一条路线，按顺序读：{{3956}} 是源头，用 Unigram 语言模型加 EM 做无监督分词，盯住"切分概率最大化"和 EM 怎样配合；{{9752}} 是基于这个思路的 BytePiece，说明它为什么不需要预分词；{{12024}} 是重写后的版本，压缩率和速度都超过 BPE。延伸：{{9768}}、{{9811}} 讲随机分词（BPE-dropout 的 Unigram 版本），{{9762}} 讲大词表在续写上的问题，{{12036}} 讲无监督分词的边界校准。选做的"BPE 对 Unigram 压缩率"和代码实战的词表大小扫描都接在这里：比较不同词表时要用 bits-per-byte，而不是每 token 的损失。
+
+**第五步｜COS 511：online-to-batch。** 读 OCO 书第 9 章。推导 1 证明：在线算法在 i.i.d. 数据上跑一遍，取平均迭代 x̄，就有 E[f(x̄)] − min f ≤ Regret_T/T；推导 2 代入 OGD 的界，G = 1、D = 2、T = 10⁴ 时是 0.03。这把第 3 周的在线结论和上周的统计学习接了起来。但这里有一个落差：定理保证的是平均迭代，实际训练用的是最后一步。「让炼丹更科学一些」系列正好处理这个落差，和 OCO 书第 9 章平行读：{{11480}} 给出最后一步迭代的收敛保证，比平均迭代多一个 log T 因子；{{11804}} 说明学习率调度和权重平均等价，学习率衰减本身就在做平均，并联系到 Schedule-Free；{{11494}} 从中推出实践中常用的学习率形状。代码实战把它变成实验：单遍训练时同时记录最后一步和 EMA 的验证损失。作业是 2019 年[作业 2](https://drive.google.com/file/d/1nyL5op0WrtET0KPrlDmZr2OMWJs1AbZ4/view)。
+
+**第六步｜为第 8 周准备数据。** 按 build-nanogpt 的脚本下载并分词 FineWeb-Edu，第 8 周复现 GPT-2 时直接用。ARENA 1.3.2 讲 in-context learning 在激活里怎样表示成一个向量，接第一步的 ICL。
+
+**支线。** NLP 支线是一整套中文分词史，有兴趣再读：{{3908}}、{{3913}}、{{3922}}、{{3924}}、{{4195}}、{{4245}}、{{4256}} 是中文分词系列其余 7 篇，{{6920}} 是新词发现的重写版，{{7476}} 用 BERT 做无监督分词和句法分析，{{7758}} 讲词表粒度对速度的影响。预训练模型的几篇 {{7846}}、{{7867}}、{{8770}}、{{8209}}、{{8998}} 配第一步读。数学支线的 {{4182}} 是 n-gram 计数平滑，语言模型的老问题；{{3731}} 讲斯特灵公式与渐近级数。生成支线接着上周的 DDPM：{{9181}}（DDIM）、{{9209}}（SDE）、{{9228}}（ODE），数学前置是 {{9461}}，用测试函数法推连续性方程和 Fokker-Planck 方程，有物理背景读起来会很顺。
+
+| 主题 | 主线 / COS 511 | 科学空间（平行读） |
+|---|---|---|
+| 三种掩码 | 第 10 讲第 6–26 页 | {{6933}} |
+| 为什么 Decoder-only | 第 10 讲第 16–26 页 | {{9529}}、{{9547}} |
+| 输入输出共享权重 | 主线推导 1–2 | {{9698}} |
+| BPE 与 Unigram | 主线推导 4；作业 1 第 2 节；Karpathy 讲分词 | {{3956}}、{{9752}}、{{12024}} |
+| 平均迭代与最后一步 | OCO 书第 9 章；COS 511 推导 1 | {{11480}}、{{11804}} |
+
 ### 主线
 
 - **材料：** [第 10 讲课件](https://openpsi-project.github.io/DeepLearning2025/static_files/ppt/lec10-4-21-watermark.pdf)第 1–26 页、[CS336 第 1 讲](https://cs336.stanford.edu/lectures/?trace=lecture_01)、[第 3 讲](https://github.com/stanford-cs336/lectures/blob/main/lecture_03.pdf)、[CME 295 第 2 讲](https://www.youtube.com/watch?v=GaIeu3npx04)、[Karpathy 讲分词](https://www.youtube.com/watch?v=zduSFxRajkE)、[Raschka 架构对比](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison)
@@ -277,6 +361,33 @@ BPE 测试通过；能说清"平均迭代有保证，最后一步要额外论证
 > - 「MoE环游记」第 2、3 篇正好对应推导 3、4。
 >
 > **新增：** Chinchilla 公式、DeepSeekMoE 与无辅助损失的负载均衡、CS336 作业 3、Muon。
+
+### 本周学习路线
+
+上周会数参数了，这周问三个更大的问题：给定算力，模型该多大、数据该多少（scaling law）？参数能不能多而计算不多（MoE）？参数该怎样更新（优化器）？第三个问题和 COS 511 第 9 讲几乎完全重合——FTRL、镜像下降、AdaGrad 讲的就是"在什么几何下做梯度下降"。这一周科学空间和 COS 511 的重合度是全计划最高的，所以优化器部分放在最后，和 COS 511 一起读。
+
+**第一步｜先会算训练的总成本。** 推导 1：训练 FLOPs ≈ 6ND。前向每个参数每个 token 一次乘加，算 2 FLOPs；反向约是前向的 2 倍，合计 6。这是后面所有 scaling 计算的单位，[Transformer Math 101](https://blog.eleuther.ai/transformer-math/) 把显存、通信也一起算了，可以当手册。
+
+**第二步｜scaling law：给定 C，怎样分配 N 和 D。** 看第 10 讲第 27–39 页、[Tri Dao 第 2 周](https://tridao.me/cos597a/COS597A_week2%20-%20scaling%20laws.pdf) 和 [CS336 第 9 讲](https://github.com/stanford-cs336/lectures/blob/main/lecture_09.pdf)，按时间顺序读 [Kaplan](https://arxiv.org/abs/2001.08361) → [GPT-3](https://arxiv.org/abs/2005.14165) → [Chinchilla](https://arxiv.org/abs/2203.15556)：Kaplan 认为该优先加参数，Chinchilla 修正为 N 和 D 同比例增长。推导 2 是 Chinchilla 3.3 节（配 [Lilian](https://lilianweng.github.io/posts/2026-06-24-scaling-laws/)）：在 6ND = C 约束下用拉格朗日乘子求 N_opt，C = 10²¹ 时约 18 亿参数，而"20 token/参数"的经验法则给出 29 亿。{{11928}} 用微扰分析讲拉格朗日乘子的直观，配推导 2 读。幂律本身从哪里来？{{9607}} 用"量子化假设"给出一种推导，{{11833}} 把 scaling law 拆成优化、架构、数据三部分。然后做 [CS336 作业 3](https://github.com/stanford-cs336/assignment3-scaling) 的 chinchilla_isoflops，第 9 周自己做 IsoFLOP 实验时还会回来。
+
+**第三步｜MoE：参数多，计算不多。** 看 [CS336 第 4 讲](https://github.com/stanford-cs336/lectures/blob/main/lecture_04.pdf) 和 [MoE 图解](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts)，再按 [Switch](https://arxiv.org/abs/2101.03961) → [DeepSeekMoE](https://arxiv.org/abs/2401.06066) → [DeepSeek-V3](https://arxiv.org/abs/2412.19437) 的顺序读论文。「MoE环游记」和这条线逐篇对应，平行读：{{10699}} 把 MoE 看成对 dense 模型的最佳逼近，top-k 路由是一种"投影"（对应第 10 讲第 34–39 页）；MoE 的核心难题是负载不均，{{10735}} 讲辅助损失，说明 f·P 这种写法为什么既可导又能惩罚不均——这是推导 3，四个专家时均匀为 α，偏斜到 (0.7, 0.1, 0.1, 0.1) 时为 2.08α；{{10757}} 讲 DeepSeek 的无辅助损失方案，偏置只影响"选谁"、不影响输出加权——这是推导 4，对照[论文](https://arxiv.org/abs/2408.15664)和 DeepSeek-V3 的 256 选 8 加 1 个共享专家。续读：{{10815}} 让难的 token 多分几个专家，{{10945}} 解释共享专家和细粒度专家（对应 DeepSeekMoE），{{11848}} 讲 Kimi K3 的 KDA + MLA 混合架构，呼应第 5 周。代码实战在这一步之后：实现 top-k MoE，比较辅助损失和偏置法在"负载不均–验证损失"平面上的位置；偏置更新可以理解为对偶上升，这一点要等第五步讲完对偶范数再回头体会。
+
+**第四步｜AdamW：先把最常用的优化器写对。** 做作业 1 第 3–4 节，实现 AdamW。{{11267}} 估算 Adam 每步更新量的 RMS 约为 0.2，盯住 β₁、β₂ 怎样决定这个数——第 8 周对齐 Muon 和 Adam 的学习率时要用，代码实战里扫权重衰减时也拿它作对照。{{10588}} 说明 Adam 的二阶矩近似 Hessian 的平方，所以 Adam 本质上是近似的二阶方法，平方根就是这样来的；可以和第 4 周的 ONS 对照。
+
+**第五步｜最速下降与对偶范数：Muon、Lion 和梯度下降是一回事。** 推导 5 是本周的核心：在不同范数的单位球里找"下降最快"的方向。Frobenius 范数给出普通梯度下降，ℓ∞ 范数给出逐元素 sign（signSGD、Lion），谱范数给出 UVᵀ（Muon）；三种情况下最大下降量都是对偶范数 ‖G‖_*，在 G = [[2, 1], [0, 1]] 上分别是 2.449、4、3.162。科学空间三篇平行读：{{10592}} 推导 Muon 的 msign(G) = UVᵀ，{{9473}} 介绍 Lion（就是推导 5 的 ℓ∞ 情形），{{11549}} 把推导 5 推广到"为什么偏爱各向同性"。{{10739}} 是 Moonlight 用 Muon 的实践经验，{{10648}} 从谱范数梯度引出新的权重衰减。
+
+**第六步｜COS 511：RFTL、镜像下降、AdaGrad。** 有了对偶范数，COS 511 第 9 讲就顺了。推导 1 复现 RFTL 和镜像下降（OCO 书 5.2–5.3 节）：选一个正则函数，就选定了一种几何，regret 界用对偶范数度量梯度——和第五步是同一个结构。推导 2 证明单纯形上以熵为正则的 RFTL 就是 Hedge，第 0 周的 Hedge 在这里找到了来历，第 15 周还会用到。推导 3 是 AdaGrad 的界（OCO 书 5.6 节），和 {{11882}} 平行：它以 AdaGrad 为源头建立收敛框架，解释每个坐标的步长为什么取累积梯度平方和的平方根倒数。推导 4 把它接回第四步：Adam 的 vₜ 是带指数遗忘的 AdaGrad 分母。代码实战里在稀疏特征上比较 AdaGrad 和固定步长 OGD，就是推导 4 的实验版。优化器的其他视角：{{6234}}、{{6261}} 接第 2 周的动力学视角，{{7094}}、{{7387}} 是几个派生优化器，{{11530}} 用梯度精调学习率。
+
+**支线。** 生成支线这周读扩散模型的条件控制和统一理论：{{9245}} 讲最优扩散方差，{{9257}} 讲条件控制生成（CFG），{{9262}}、{{9271}} 是统一扩散模型的理论篇和应用篇。可选的 CS231n 作业 2 的 BatchNorm 和 Dropout 两题，对应本周标题里的"正则化"。
+
+| 主题 | 主线 / COS 511 | 科学空间（平行读） |
+|---|---|---|
+| Chinchilla 与拉格朗日乘子 | 主线推导 2；Chinchilla 3.3 节 | {{11928}}、{{9607}} |
+| MoE 的几何意义 | 第 10 讲第 34–39 页 | {{10699}} |
+| 辅助损失负载均衡 | 主线推导 3 | {{10735}} |
+| 无辅助损失负载均衡 | 主线推导 4；论文 | {{10757}} |
+| 最速下降与对偶范数 | 主线推导 5；OCO 书 5.2–5.3 节 | {{10592}}、{{9473}}、{{11549}} |
+| AdaGrad 与 Adam | OCO 书 5.6 节；COS 511 推导 3–4 | {{11882}}、{{10588}} |
 
 ### 主线
 

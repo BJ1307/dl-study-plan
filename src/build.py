@@ -5,7 +5,8 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 SRC = Path(__file__).parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC.parent
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+OUT = Path(_args[0]) if _args else SRC.parent
 OUT.mkdir(parents=True, exist_ok=True)
 
 md = MarkdownIt("commonmark", {"html": True}).enable("table")
@@ -102,7 +103,20 @@ def render_kx(block, week):
     out.append("</div>")
     return "\n".join(out)
 
+roadmap_refs = collections.defaultdict(set)
+
+def kxref(m, week):
+    i = m.group(1)
+    if i not in T:
+        problems.append(f"unknown kexue id in roadmap: {i} (W{week})")
+        return i
+    roadmap_refs[week].add(i)
+    tier = expected.get(i, (None, "B"))[1]
+    return (f'<a class="kxref" href="https://kexue.fm/archives/{i}" target="_blank" rel="noopener">'
+            f'<span class="badge b{tier}">{TIER_BADGE[tier]}</span>《{html.escape(T[i])}》</a>')
+
 def render_body(text, week):
+    text = re.sub(r"\{\{(\d{3,5})\}\}", lambda m: kxref(m, week), text)
     blocks = []
     def repl(m):
         blocks.append(render_kx(m.group(1), week))
@@ -128,16 +142,41 @@ for f in sorted(SRC.glob("weeks_*.md")):
 weeks.sort(key=lambda x: x["w"])
 assert [x["w"] for x in weeks] == list(range(24)), [x["w"] for x in weeks]
 
+zc_links = []
+
+def link_zichu(body, w):
+    k = 0
+    def rep(m):
+        nonlocal k
+        k += 1
+        aid = f"ans-w{w}-{k}"
+        zc_links.append(aid)
+        return f'<a class="zc" href="#{aid}" title="看答案">【自出】</a>'
+    return re.sub("【自出】", rep, body)
+
 week_counts = collections.Counter(v[0] for v in expected.values())
 sections = []
 for wk in weeks:
-    body = render_body(wk["body"], wk["w"])
+    body = render_body(link_zichu(wk["body"], wk["w"]), wk["w"])
     n = week_counts.get(wk["w"], 0)
     cnt = f'<span class="wkprog" data-week="{wk["w"]}"></span>' if n else ""
     sections.append(
         f'<section id="w{wk["w"]}" class="week"><h2>第 {wk["w"]} 周｜{html.escape(wk["title"])}</h2>'
         f'<p class="meta">{html.escape(wk["dates"])} · {html.escape(wk["hours"])}'
         + (f' · 科学空间 {n} 篇 {cnt}' if n else "") + f'</p>{body}</section>')
+
+# ---------- answers to self-made problems ----------
+ans_md = "\n\n".join(f.read_text(encoding="utf-8") for f in sorted((SRC / "answers").glob("*.md")))
+ans_md = re.sub(r"\{\{(\d{3,5})\}\}", lambda m: kxref(m, -1), ans_md)
+answers_html = md.render(ans_md)
+ans_ids = re.findall(r'id="(ans-w\d+-\d+)"', answers_html)
+if len(ans_ids) != len(set(ans_ids)):
+    problems.append("duplicate answer ids")
+for a in zc_links:
+    if a not in ans_ids: problems.append(f"no answer for {a}")
+for a in ans_ids:
+    if a not in zc_links: problems.append(f"answer without problem: {a}")
+print("self-made problems linked:", len(zc_links), "answers:", len(ans_ids))
 
 # ---------- verify ----------
 for i, v in expected.items():
@@ -151,6 +190,14 @@ for i in found:
 if problems:
     print("\n".join(problems)); sys.exit(1)
 print("verified", len(found), "articles")
+uncited = collections.defaultdict(list)
+for i, (w, tier) in expected.items():
+    if i not in roadmap_refs[w]:
+        uncited[w].append(i)
+print("roadmap cites", sum(len(v) for v in roadmap_refs.values()), "article mentions;",
+      "not cited in own week's roadmap:", sum(len(v) for v in uncited.values()))
+if "--uncited" in sys.argv:
+    for w in sorted(uncited): print(f"  W{w}:", " ".join(sorted(uncited[w], key=int)))
 
 # ---------- checklist ----------
 cl = open(SRC / "data" / "checklist.md", encoding="utf-8").read()
@@ -186,7 +233,7 @@ for wk in weeks:
     n = week_counts.get(wk["w"], 0)
     nav.append(f'<a href="#w{wk["w"]}"><span class="nw">W{wk["w"]}</span> {html.escape(wk["title"])}'
                + (f' <span class="wkprog" data-week="{wk["w"]}"></span>' if n else "") + "</a>")
-nav += ['<a href="#standards">学会的标准</a>', '<a href="#checklist">清单（461 篇）</a>']
+nav += ['<a href="#answers">自出题答案</a>', '<a href="#standards">学会的标准</a>', '<a href="#checklist">清单（461 篇）</a>']
 
 week_of = {i: v[0] for i, v in expected.items()}
 tier_of = {i: v[1] for i, v in expected.items()}
@@ -197,6 +244,7 @@ page = (page.replace("{{NAV}}", "\n".join(nav))
             .replace("{{MATERIALS}}", materials)
             .replace("{{WEEKS}}", "\n".join(sections))
             .replace("{{STANDARDS}}", standards)
+            .replace("{{ANSWERS}}", answers_html)
             .replace("{{CHECKLIST}}", "\n".join(chk))
             .replace("{{DATA}}", json.dumps({"week": week_of, "tier": tier_of}, ensure_ascii=False)))
 # open all external links in a new tab
